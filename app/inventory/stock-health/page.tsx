@@ -26,6 +26,8 @@ import {
 import { LinkIcon, Link2Icon, X, ChevronLeft, ChevronRight, Filter, AlertTriangle, FileText } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { jsPDF } from "jspdf"
+import "jspdf-autotable"
+import { utils, writeFile } from "xlsx"
 import { RouteGuard } from "@/lib/features/route-guard"
 
 export default function StockHealthPage() {
@@ -164,10 +166,69 @@ export default function StockHealthPage() {
 
   // Handle export
   const handleExport = (format: string) => {
-    toast({
-      title: `Exporting as ${format.toUpperCase()}`,
-      description: "Your export will be ready shortly.",
-    })
+    if (format === 'excel') {
+      // Export to Excel
+      const ws = utils.json_to_sheet(stockItems)
+      const wb = utils.book_new()
+      utils.book_append_sheet(wb, ws, "Stock Health")
+      writeFile(wb, "stock-health-report.xlsx")
+      toast({
+        title: "Export Successful",
+        description: "Stock health data exported to Excel.",
+      })
+    } else if (format === 'csv') {
+      // Export to CSV
+      const ws = utils.json_to_sheet(stockItems)
+      const csv = utils.sheet_to_csv(ws)
+      const blob = new Blob([csv], { type: 'text/csv' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'stock-health-report.csv'
+      a.click()
+      URL.revokeObjectURL(url)
+      toast({
+        title: "Export Successful",
+        description: "Stock health data exported to CSV.",
+      })
+    } else if (format === 'pdf') {
+      // Export to PDF
+      const doc = new jsPDF()
+      doc.setFontSize(16)
+      doc.text("Stock Health Report", 14, 15)
+      doc.setFontSize(10)
+      doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 25)
+      
+      // Add summary
+      const criticalCount = stockItems.filter(item => item.riskLevel === 'Critical').length
+      const highCount = stockItems.filter(item => item.riskLevel === 'High').length
+      doc.text(`Critical Items: ${criticalCount}, High Risk Items: ${highCount}`, 14, 35)
+      
+      // Add table
+      const tableData = stockItems.map(item => [
+        item.itemCode,
+        item.itemName,
+        item.currentStock.toString(),
+        item.reorderPoint.toString(),
+        item.healthStatus,
+        item.riskLevel
+      ])
+      
+      doc.autoTable({
+        head: [['Item Code', 'Item Name', 'Stock', 'Reorder', 'Status', 'Risk']],
+        body: tableData,
+        startY: 45,
+        theme: 'grid',
+        styles: { fontSize: 8 },
+        headStyles: { fillColor: [251, 146, 60] }
+      })
+      
+      doc.save('stock-health-report.pdf')
+      toast({
+        title: "Export Successful",
+        description: "Stock health data exported to PDF.",
+      })
+    }
   }
 
   // Calculate aging brackets

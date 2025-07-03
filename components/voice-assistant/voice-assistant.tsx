@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Mic, Sparkles } from "lucide-react"
+import { Mic, Sparkles, X } from "lucide-react"
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -81,6 +81,7 @@ export function VoiceAssistant({ onClose, isOpen }: VoiceAssistantProps) {
 
           {/* Custom close button positioned absolutely */}
           <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+            <X className="h-4 w-4" />
             <span className="sr-only">Close</span>
           </DialogClose>
         </div>
