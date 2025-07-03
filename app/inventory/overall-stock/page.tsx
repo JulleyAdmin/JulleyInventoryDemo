@@ -1187,12 +1187,13 @@ export default function OverallStockPage() {
               <SlidersHorizontal className="mr-2 h-4 w-4" />
               Customize Columns
             </Button>
-            <div className="flex items-center rounded-lg border bg-card p-1 shadow-sm ml-2">
+            <div className="flex items-center rounded-lg border bg-card p-1 shadow-sm ml-2" style={{ position: 'relative', zIndex: 20 }}>
               <Button
                 variant={view === "table" ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setView("table")}
                 className="h-8 gap-1"
+                style={{ pointerEvents: 'auto' }}
               >
                 <List className="h-4 w-4" />
                 <span>Table</span>
@@ -1202,6 +1203,7 @@ export default function OverallStockPage() {
                 size="sm"
                 onClick={() => setView("kanban")}
                 className="h-8 gap-1"
+                style={{ pointerEvents: 'auto' }}
               >
                 <LayoutGrid className="h-4 w-4" />
                 <span>Kanban</span>

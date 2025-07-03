@@ -331,10 +331,8 @@ body,
   transition-duration: 300ms;
 }
 
-/* Reset any global pointer-events issues */
-* {
-  pointer-events: initial;
-}
+/* Import interactive elements fix */
+@import './fix-interactive-elements.css';
 
 /* Ensure Radix UI components work properly */
 [data-radix-collection-item] {

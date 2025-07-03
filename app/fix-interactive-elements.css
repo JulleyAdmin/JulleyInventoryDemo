@@ -1,0 +1,141 @@
+/* Fix for interactive elements not responding to clicks */
+
+/* 1. Remove the global pointer-events reset that might interfere with Radix UI */
+* {
+  pointer-events: unset !important;
+}
+
+/* 2. Ensure body and html don't block events */
+html, body {
+  pointer-events: auto !important;
+}
+
+/* 3. Fix for Radix UI portal elements */
+[data-radix-portal] {
+  pointer-events: none !important;
+}
+
+[data-radix-portal] > * {
+  pointer-events: auto !important;
+}
+
+/* 4. Ensure all interactive elements are clickable */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="checkbox"],
+[role="switch"],
+[role="combobox"],
+[role="menuitem"],
+[role="option"],
+[data-state],
+.cursor-pointer {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* 5. Fix for dropdown triggers and content */
+[data-radix-collection-item] {
+  pointer-events: auto !important;
+}
+
+/* 6. Fix for Switch components */
+[role="switch"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+[role="switch"] > * {
+  pointer-events: none !important;
+}
+
+/* 7. Fix for Select components */
+[data-state][role="combobox"] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* 8. Fix dropdown menu content */
+[role="menu"],
+[role="listbox"] {
+  pointer-events: auto !important;
+}
+
+/* 9. Ensure popover content is clickable */
+[data-radix-popper-content-wrapper] {
+  pointer-events: auto !important;
+}
+
+/* 10. Fix any overlay issues when components are closed */
+[data-state="closed"] {
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* 11. Fix table view toggle buttons */
+.rounded-lg.border.bg-card.p-1.shadow-sm button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10;
+}
+
+/* 12. Fix for sticky elements that might block clicks */
+.sticky {
+  pointer-events: none !important;
+}
+
+.sticky > * {
+  pointer-events: auto !important;
+}
+
+/* 13. Debug helper - uncomment to see what's blocking clicks */
+/*
+[style*="pointer-events: none"]:not([data-radix-portal]) {
+  border: 2px solid red !important;
+  background: rgba(255, 0, 0, 0.1) !important;
+}
+*/
+
+/* 14. Ensure theme switcher dropdown works */
+[aria-label*="theme"],
+[aria-label*="Theme"] {
+  pointer-events: auto !important;
+}
+
+/* 15. Fix for any transform or transition issues */
+button, [role="button"], [role="switch"], [role="checkbox"] {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 16. Remove any accidental overlays */
+.fixed.inset-0:not([role="dialog"]):empty {
+  display: none !important;
+}
+
+/* 17. Ensure dropdowns have proper z-index */
+[role="menu"],
+[role="listbox"],
+[data-radix-menu-content],
+[data-radix-select-content],
+[data-radix-dropdown-menu-content] {
+  z-index: 50 !important;
+}
+
+/* 18. Fix for label elements blocking their inputs */
+label {
+  pointer-events: none !important;
+}
+
+label > input,
+label > select,
+label > textarea,
+label > button,
+label > [role="switch"],
+label > [role="checkbox"] {
+  pointer-events: auto !important;
+}

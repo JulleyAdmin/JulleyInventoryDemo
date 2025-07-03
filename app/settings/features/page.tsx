@@ -849,8 +849,17 @@ export default function FeatureManagementPage() {
 
                   {/* Select All */}
                   <div className="flex items-center space-x-2">
-                    <Switch id="select-all" checked={selectAll} onCheckedChange={handleSelectAll} />
-                    <Label htmlFor="select-all" className="font-medium">
+                    <Switch 
+                      id="select-all" 
+                      checked={selectAll} 
+                      onCheckedChange={handleSelectAll}
+                      className="data-[state=checked]:bg-primary data-[state=unchecked]:bg-input"
+                    />
+                    <Label 
+                      htmlFor="select-all" 
+                      className="font-medium cursor-pointer select-none"
+                      onClick={() => handleSelectAll(!selectAll)}
+                    >
                       Select All
                     </Label>
                   </div>

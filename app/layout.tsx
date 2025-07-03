@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { MainLayout } from "@/components/layout/main-layout"
 import { Toaster } from "@/components/ui/toaster"
 import { FeatureProvider } from "@/lib/features/feature-context"
+import { FixInteractiveElements } from "@/components/fix-interactive-elements"
+import { DebugInteractiveElements } from "@/components/debug-interactive-elements"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -30,8 +32,10 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider defaultTheme="julley-brand">
           <FeatureProvider>
+            <FixInteractiveElements />
             <MainLayout>{children}</MainLayout>
             <Toaster />
+            <DebugInteractiveElements />
           </FeatureProvider>
         </ThemeProvider>
       </body>
