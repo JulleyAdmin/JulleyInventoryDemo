@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 30 100% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 221.2 83.2% 53.3%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
+
+    /* Julley Online brand colors */
+    --julley-teal: 195 100% 20%;
+    --julley-orange: 30 100% 60%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 217.2 50% 70%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 217.2 91.2% 59.8%;
+    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .azure-cloud {
+    --background: 210 40% 98%;
+    --foreground: 210 22% 22%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 22% 22%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 22% 22%;
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 210 22% 22%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 210 10% 45%;
+    --accent: 200 100% 95%;
+    --accent-foreground: 210 22% 22%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 40% 88%;
+    --input: 210 40% 88%;
+    --ring: 210 100% 56%;
+    --radius: 0.75rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 210 100% 56%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 200 100% 70%;
+    --sidebar-primary-foreground: 210 22% 22%;
+    --sidebar-accent: 210 100% 48%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 100% 48%;
+    --sidebar-ring: 200 100% 70%;
+  }
+
+  .emerald-forest {
+    --background: 120 20% 97%;
+    --foreground: 120 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 120 20% 92%;
+    --secondary-foreground: 120 15% 15%;
+    --muted: 120 20% 92%;
+    --muted-foreground: 120 10% 40%;
+    --accent: 142 30% 90%;
+    --accent-foreground: 120 15% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 20% 85%;
+    --input: 120 20% 85%;
+    --ring: 142 76% 36%;
+    --radius: 0.5rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 142 76% 36%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 120 60% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 142 76% 28%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 142 76% 28%;
+    --sidebar-ring: 120 60% 50%;
+  }
+
+  .lavender-dream {
+    --background: 270 20% 98%;
+    --foreground: 270 15% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 15% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 15% 20%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 20% 94%;
+    --secondary-foreground: 270 15% 20%;
+    --muted: 270 20% 94%;
+    --muted-foreground: 270 10% 45%;
+    --accent: 262 30% 92%;
+    --accent-foreground: 270 15% 20%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 20% 88%;
+    --input: 270 20% 88%;
+    --ring: 262 83% 58%;
+    --radius: 1rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 262 83% 58%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 280 100% 70%;
+    --sidebar-primary-foreground: 270 15% 20%;
+    --sidebar-accent: 262 83% 48%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 262 83% 48%;
+    --sidebar-ring: 280 100% 70%;
+  }
+
+  .julley-brand {
+    --background: 210 40% 98%;
+    --foreground: 195 100% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 195 100% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 195 100% 20%;
+    --primary: 30 100% 60%;
+    --primary-foreground: 195 100% 20%;
+    --secondary: 195 30% 95%;
+    --secondary-foreground: 195 100% 20%;
+    --muted: 195 30% 95%;
+    --muted-foreground: 195 60% 40%;
+    --accent: 30 100% 95%;
+    --accent-foreground: 195 100% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 195 30% 90%;
+    --input: 195 30% 90%;
+    --ring: 30 100% 60%;
+    --radius: 0.5rem;
+
+    /* Sidebar specific variables */
+    --sidebar-background: 195 100% 20%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 30 100% 60%;
+    --sidebar-primary-foreground: 195 100% 20%;
+    --sidebar-accent: 195 30% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 195 30% 30%;
+    --sidebar-ring: 30 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* Enhanced neumorphic styling with theme awareness */
+  .neumorphic-sidebar {
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05), -5px -5px 10px rgba(255, 255, 255, 0.05);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .neumorphic-card {
+    @apply bg-card rounded-xl transition-all duration-300;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05), -5px -5px 10px rgba(255, 255, 255, 0.05);
+  }
+
+  .neumorphic-button {
+    @apply bg-secondary rounded-md transition-all duration-200;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1), -3px -3px 6px rgba(255, 255, 255, 0.1);
+  }
+
+  .neumorphic-button:hover {
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.15), -4px -4px 8px rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .neumorphic-button:active {
+    box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.1), inset -2px -2px 4px rgba(255, 255, 255, 0.1);
+    transform: translateY(0);
+  }
+
+  /* Sticky action bar with theme transitions */
+  .sticky-action-bar {
+    @apply sticky bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-4 flex justify-end gap-2 z-10 transition-all duration-300;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Enhanced platform styling */
+  .platform-card {
+    @apply bg-card rounded-lg border p-4 transition-all duration-300 hover:shadow-lg hover:scale-[1.02];
+  }
+
+  .platform-sidebar {
+    background-color: hsl(var(--sidebar-background));
+    color: hsl(var(--sidebar-foreground));
+    transition: all 0.3s ease;
+  }
+
+  .platform-header {
+    @apply bg-background/95 backdrop-blur-sm border-b transition-all duration-300;
+  }
+
+  .platform-nav-item {
+    @apply flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .platform-nav-item.active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  /* Theme-specific enhancements */
+  .azure-cloud .platform-card {
+    @apply shadow-blue-100/50;
+  }
+
+  .emerald-forest .platform-card {
+    @apply shadow-green-100/50;
+  }
+
+  .lavender-dream .platform-card {
+    @apply shadow-purple-100/50;
+  }
+
+  /* Smooth transitions for all interactive elements - removed to prevent click issues */
+  /* button,
+  .clickable {
+    @apply transition-all duration-200;
+  } */
+
+  /* Enhanced focus states */
+  .focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Custom scrollbar styling that adapts to themes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Theme transition animations - only for theme-related properties */
+body,
+.neumorphic-sidebar,
+.neumorphic-card,
+.neumorphic-button,
+.platform-card,
+.platform-sidebar,
+.platform-header,
+.platform-nav-item {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Fix for click issues - ensure interactive elements are clickable */
+button:not(:disabled),
+a:not([disabled]),
+input:not(:disabled),
+select:not(:disabled),
+textarea:not(:disabled),
+[role="button"]:not([disabled]),
+[tabindex]:not([tabindex="-1"]):not([disabled]) {
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+/* Ensure no invisible overlays are blocking interactions */
+.fixed.inset-0:empty,
+.absolute.inset-0:empty {
+  pointer-events: none !important;
+}
+
+/* Fix for dialog/sheet overlays when closed */
+[data-state="closed"] {
+  pointer-events: none !important;
+}
+
+[data-state="closed"] * {
+  pointer-events: none !important;
+}
