@@ -331,29 +331,46 @@ body,
   transition-duration: 300ms;
 }
 
-/* Fix for click issues - ensure interactive elements are clickable */
-button:not(:disabled),
-a:not([disabled]),
-input:not(:disabled),
-select:not(:disabled),
-textarea:not(:disabled),
-[role="button"]:not([disabled]),
-[tabindex]:not([tabindex="-1"]):not([disabled]) {
-  pointer-events: auto !important;
-  cursor: pointer;
+/* Reset any global pointer-events issues */
+* {
+  pointer-events: initial;
 }
 
-/* Ensure no invisible overlays are blocking interactions */
-.fixed.inset-0:empty,
-.absolute.inset-0:empty {
-  pointer-events: none !important;
+/* Ensure Radix UI components work properly */
+[data-radix-collection-item] {
+  pointer-events: auto;
 }
 
-/* Fix for dialog/sheet overlays when closed */
-[data-state="closed"] {
-  pointer-events: none !important;
+/* Fix for Radix UI popover/dropdown content */
+[data-radix-popper-content-wrapper] {
+  pointer-events: auto;
 }
 
-[data-state="closed"] * {
-  pointer-events: none !important;
+/* Ensure interactive elements are clickable */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="combobox"],
+[role="checkbox"],
+[role="switch"],
+[role="menuitem"] {
+  pointer-events: auto;
+  position: relative;
 }
+
+/* Fix for any overlays when closed */
+[data-state="closed"][role="dialog"],
+[data-state="closed"][data-radix-presence] {
+  display: none !important;
+}
+
+/* Debug: Make any element with high z-index visible */
+/* Uncomment to debug blocking elements
+[style*="z-index"]:not(button):not(a):not(input):not(select) {
+  background: rgba(255, 0, 0, 0.2) !important;
+  border: 2px solid red !important;
+}
+*/
