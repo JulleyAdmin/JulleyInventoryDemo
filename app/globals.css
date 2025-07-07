@@ -331,20 +331,7 @@ body,
   transition-duration: 300ms;
 }
 
-/* Import interactive elements fix */
-@import './fix-interactive-elements.css';
-
-/* Ensure Radix UI components work properly */
-[data-radix-collection-item] {
-  pointer-events: auto;
-}
-
-/* Fix for Radix UI popover/dropdown content */
-[data-radix-popper-content-wrapper] {
-  pointer-events: auto;
-}
-
-/* Ensure interactive elements are clickable */
+/* Simple fix for interactive elements */
 button,
 a,
 input,
@@ -356,19 +343,4 @@ textarea,
 [role="switch"],
 [role="menuitem"] {
   pointer-events: auto;
-  position: relative;
 }
-
-/* Fix for any overlays when closed */
-[data-state="closed"][role="dialog"],
-[data-state="closed"][data-radix-presence] {
-  display: none !important;
-}
-
-/* Debug: Make any element with high z-index visible */
-/* Uncomment to debug blocking elements
-[style*="z-index"]:not(button):not(a):not(input):not(select) {
-  background: rgba(255, 0, 0, 0.2) !important;
-  border: 2px solid red !important;
-}
-*/

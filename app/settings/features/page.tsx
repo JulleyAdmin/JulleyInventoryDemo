@@ -858,7 +858,6 @@ export default function FeatureManagementPage() {
                     <Label 
                       htmlFor="select-all" 
                       className="font-medium cursor-pointer select-none"
-                      onClick={() => handleSelectAll(!selectAll)}
                     >
                       Select All
                     </Label>

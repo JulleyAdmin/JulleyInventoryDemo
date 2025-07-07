@@ -85,7 +85,6 @@ export function ThemeSwitcher() {
           variant="outline" 
           size="icon" 
           className="h-8 w-8 transition-all duration-200 hover:scale-105"
-          style={{ pointerEvents: 'auto', position: 'relative', zIndex: 10 }}
         >
           <CurrentIcon className="h-4 w-4" />
           <span className="sr-only">Toggle theme</span>
