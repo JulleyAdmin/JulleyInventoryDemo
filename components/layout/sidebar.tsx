@@ -132,13 +132,18 @@ const workspaces = [
   },
 ]
 
-const openWorkspacesInitialState: string[] = [workspaces[0].name, workspaces[1].name, workspaces[2].name]
-const openPageGroupsInitialState: string[] = ["Stock", "Goods Receipt", "Costing & Valuation", "Invoice Management", "Admin", "Purchase Requisition", "Purchase Orders", "Gate Dashboard", "Material Movement", "Visitor Management", "Operations"]
-
 export function Sidebar({ collapsed = false }: { collapsed?: boolean }) {
   const pathname = usePathname()
-  const [openWorkspaces, setOpenWorkspaces] = React.useState<string[]>(openWorkspacesInitialState)
-  const [openPageGroups, setOpenPageGroups] = React.useState<string[]>(openPageGroupsInitialState)
+  
+  // Initialize state with empty arrays to prevent hydration mismatch
+  const [openWorkspaces, setOpenWorkspaces] = React.useState<string[]>([])
+  const [openPageGroups, setOpenPageGroups] = React.useState<string[]>([])
+  
+  // Set initial state after mount to avoid hydration issues
+  React.useEffect(() => {
+    setOpenWorkspaces([workspaces[0].name, workspaces[1].name, workspaces[2].name])
+    setOpenPageGroups(["Stock", "Goods Receipt", "Costing & Valuation", "Invoice Management", "Admin", "Purchase Requisition", "Purchase Orders", "Gate Dashboard", "Material Movement", "Visitor Management", "Operations"])
+  }, [])
 
   // Get feature flags
   const isCoreInventoryEnabled = useFeatureFlag("coreInventory")

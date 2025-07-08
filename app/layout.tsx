@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { MainLayout } from "@/components/layout/main-layout"
 import { Toaster } from "@/components/ui/toaster"
 import { FeatureProvider } from "@/lib/features/feature-context"
+import { SimpleClickLogger } from "@/components/simple-click-logger"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -32,6 +33,7 @@ export default function RootLayout({
           <FeatureProvider>
             <MainLayout>{children}</MainLayout>
             <Toaster />
+            {/* <SimpleClickLogger /> */}
           </FeatureProvider>
         </ThemeProvider>
       </body>

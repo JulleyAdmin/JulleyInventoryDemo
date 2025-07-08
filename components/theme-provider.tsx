@@ -22,16 +22,18 @@ const initialState: ThemeProviderState = {
 const ThemeProviderContext = React.createContext<ThemeProviderState>(initialState)
 
 export function ThemeProvider({ children, defaultTheme = "light" }: ThemeProviderProps) {
-  const [theme, setTheme] = React.useState<Theme>(defaultTheme)
-
-  React.useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as Theme
-    if (savedTheme) {
-      setTheme(savedTheme)
+  // Initialize theme from localStorage or default - prevents hydration mismatch
+  const [theme, setTheme] = React.useState<Theme>(() => {
+    // This runs only on client side
+    if (typeof window !== "undefined") {
+      const savedTheme = localStorage.getItem("theme") as Theme
+      return savedTheme || defaultTheme
     }
-  }, [])
+    return defaultTheme
+  })
 
-  React.useEffect(() => {
+  // Set theme class and save to localStorage
+  React.useLayoutEffect(() => {
     const root = window.document.documentElement
 
     // Remove all theme classes
