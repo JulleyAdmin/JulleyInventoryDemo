@@ -7,6 +7,8 @@ import { MainLayout } from "@/components/layout/main-layout"
 import { Toaster } from "@/components/ui/toaster"
 import { FeatureProvider } from "@/lib/features/feature-context"
 import { SimpleClickLogger } from "@/components/simple-click-logger"
+import { SidebarDebug } from "@/components/sidebar-debug"
+import { HydrationFix } from "@/components/hydration-fix"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -28,12 +30,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head></head>
       <body className={inter.className}>
         <ThemeProvider defaultTheme="julley-brand">
           <FeatureProvider>
+            <HydrationFix />
             <MainLayout>{children}</MainLayout>
             <Toaster />
-            {/* <SimpleClickLogger /> */}
+            <SimpleClickLogger />
+            <SidebarDebug />
           </FeatureProvider>
         </ThemeProvider>
       </body>
