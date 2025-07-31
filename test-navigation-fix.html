@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        button { padding: 8px 16px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Fix Test</h1>
+    <p>This page will test the navigation functionality. Open the browser console (F12) to see detailed logs.</p>
+    
+    <div class="test-section">
+        <h2>Instructions:</h2>
+        <ol>
+            <li>Open http://127.0.0.1:3000 in a new tab</li>
+            <li>Open browser console (F12)</li>
+            <li>Click on navigation items in the sidebar</li>
+            <li>Look for these console messages:</li>
+            <ul>
+                <li><code>[NavigationDebug] Component mounted</code></li>
+                <li><code>[NavigationDebug] Link clicked: /path</code></li>
+                <li><code>[Sidebar] Link clicked: /path</code></li>
+            </ul>
+            <li>Verify URL changes and page content updates</li>
+            <li>Check for green outline on navigation links when hovering</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>Expected Behavior:</h2>
+        <ul>
+            <li>✅ Navigation links should have green outline on hover</li>
+            <li>✅ Console logs should appear when clicking navigation items</li>
+            <li>✅ URL should change when clicking navigation items</li>
+            <li>✅ Page content should update without full page reload</li>
+            <li>✅ Right pane components should remain interactive</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Quick Test Script:</h2>
+        <button onclick="runTest()">Run Navigation Test</button>
+        <div id="testResults"></div>
+    </div>
+    
+    <script>
+        function runTest() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Test Results:</h3>';
+            
+            // Open the app in a new window for testing
+            const appWindow = window.open('http://127.0.0.1:3000', '_blank');
+            
+            setTimeout(() => {
+                results.innerHTML += '<p>✅ App opened in new tab</p>';
+                results.innerHTML += '<p>📝 Check the console in the new tab for navigation debug logs</p>';
+                results.innerHTML += '<p>🔍 Look for green outlines when hovering over navigation links</p>';
+                results.innerHTML += '<p>🚀 Try clicking different navigation items to test routing</p>';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

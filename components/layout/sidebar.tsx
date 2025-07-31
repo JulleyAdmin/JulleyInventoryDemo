@@ -300,19 +300,17 @@ export function Sidebar({ collapsed = false }: { collapsed?: boolean }) {
                             .map((page) => {
                               const isActive = pathname === page.href
                               return (
-                                <Button
+                                <Link
                                   key={page.href}
-                                  variant="ghost"
-                                  size="sm"
+                                  href={page.href}
+                                  prefetch={false}
                                   className={cn(
-                                    "w-full justify-start text-sm h-8",
+                                    "flex items-center gap-2 w-full px-2 py-1.5 text-sm rounded-md transition-colors",
                                     isActive 
                                       ? "bg-accent text-accent-foreground font-medium" 
                                       : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                                   )}
-                                  asChild
                                 >
-                                  <Link href={page.href}>
                                     {/* Inventory Management Icons */}
                                     {page.name === "Dashboard" && page.href === "/inventory" && <Home className="h-4 w-4 mr-2" />}
                                     {page.name === "Overall Stock" && <Layers className="h-4 w-4 mr-2" />}
@@ -350,8 +348,7 @@ export function Sidebar({ collapsed = false }: { collapsed?: boolean }) {
                                     {page.name === "Admin Config" && <Settings className="h-4 w-4 mr-2" />}
                                     
                                     {page.name}
-                                  </Link>
-                                </Button>
+                                </Link>
                               )
                             })}
                         </div>
@@ -375,22 +372,19 @@ export function Sidebar({ collapsed = false }: { collapsed?: boolean }) {
             </div>
             {!collapsed && (
               <div className="pl-4 space-y-1">
-                <Button
-                  variant="ghost"
-                  size="sm"
+                <Link
+                  href="/settings/features"
+                  prefetch={false}
                   className={cn(
-                    "w-full justify-start text-sm h-8",
+                    "flex items-center gap-2 w-full px-2 py-1.5 text-sm rounded-md transition-colors",
                     pathname.startsWith("/settings") 
                       ? "bg-accent text-accent-foreground font-medium" 
                       : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   )}
-                  asChild
                 >
-                  <Link href="/settings/features">
-                    <Settings className="h-4 w-4 mr-2" />
-                    Feature Management
-                  </Link>
-                </Button>
+                  <Settings className="h-4 w-4" />
+                  Feature Management
+                </Link>
               </div>
             )}
           </div>
