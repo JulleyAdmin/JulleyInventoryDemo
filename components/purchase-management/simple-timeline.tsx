@@ -27,7 +27,7 @@ export function SimpleTimeline({ steps }: SimpleTimelineProps) {
                     ? 'bg-blue-500' 
                     : step.isActive 
                     ? 'bg-blue-500' 
-                    : 'bg-gray-400'
+                    : 'bg-gray-400 dark:bg-gray-600'
                 }`}
               >
                 {step.isCompleted ? (
@@ -37,18 +37,18 @@ export function SimpleTimeline({ steps }: SimpleTimelineProps) {
                 )}
               </div>
               {index < steps.length - 1 && (
-                <div className="h-1 flex-grow bg-gray-200 ml-2 hidden md:block"></div>
+                <div className="h-1 flex-grow bg-gray-200 dark:bg-gray-700 ml-2 hidden md:block"></div>
               )}
             </div>
             <div className="ml-10 md:ml-0">
               <h4 className={`text-sm font-medium ${
                 step.isActive || step.isCompleted 
                   ? 'text-blue-600' 
-                  : 'text-gray-600'
+                  : 'text-gray-600 dark:text-gray-400'
               }`}>
                 {step.title}
               </h4>
-              <p className="text-xs text-gray-500 mt-1">{step.description}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{step.description}</p>
               {step.isActive && (
                 <div className="mt-1 flex items-center text-xs text-blue-600">
                   <span className="mr-1">⏱</span>
@@ -108,11 +108,11 @@ export function SimpleApprovalTimeline() {
             <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
               <Check className="h-4 w-4 text-white" />
             </div>
-            <div className="h-1 flex-grow bg-gray-200 ml-2 hidden md:block"></div>
+            <div className="h-1 flex-grow bg-gray-200 dark:bg-gray-700 ml-2 hidden md:block"></div>
           </div>
           <div className="ml-10 md:ml-0">
             <h4 className="text-sm font-medium text-blue-600">Requestor</h4>
-            <p className="text-xs text-gray-500 mt-1">Create and submit purchase requisition</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Create and submit purchase requisition</p>
             <div className="mt-1 flex items-center text-xs text-blue-600">
               <Clock className="mr-1 h-3 w-3" />
               <span>In progress</span>
@@ -123,41 +123,41 @@ export function SimpleApprovalTimeline() {
         {/* Step 2 */}
         <div className="flex-1 relative">
           <div className="flex items-center mb-2">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
               <span className="text-white text-xs">2</span>
             </div>
-            <div className="h-1 flex-grow bg-gray-200 ml-2 hidden md:block"></div>
+            <div className="h-1 flex-grow bg-gray-200 dark:bg-gray-700 ml-2 hidden md:block"></div>
           </div>
           <div className="ml-10 md:ml-0">
-            <h4 className="text-sm font-medium text-gray-500">Department Manager</h4>
-            <p className="text-xs text-gray-500 mt-1">First level approval</p>
+            <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400">Department Manager</h4>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">First level approval</p>
           </div>
         </div>
 
         {/* Step 3 */}
         <div className="flex-1 relative">
           <div className="flex items-center mb-2">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
               <span className="text-white text-xs">3</span>
             </div>
-            <div className="h-1 flex-grow bg-gray-200 ml-2 hidden md:block"></div>
+            <div className="h-1 flex-grow bg-gray-200 dark:bg-gray-700 ml-2 hidden md:block"></div>
           </div>
           <div className="ml-10 md:ml-0">
-            <h4 className="text-sm font-medium text-gray-500">Finance Review</h4>
-            <p className="text-xs text-gray-500 mt-1">Budget verification and coding</p>
+            <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400">Finance Review</h4>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Budget verification and coding</p>
           </div>
         </div>
 
         {/* Step 4 */}
         <div className="flex-1 relative">
           <div className="flex items-center mb-2">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
               <span className="text-white text-xs">4</span>
             </div>
           </div>
           <div className="ml-10 md:ml-0">
-            <h4 className="text-sm font-medium text-gray-500">Procurement</h4>
-            <p className="text-xs text-gray-500 mt-1">Final approval and purchase order creation</p>
+            <h4 className="text-sm font-medium text-gray-500 dark:text-gray-400">Procurement</h4>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Final approval and purchase order creation</p>
           </div>
         </div>
       </div>
@@ -175,13 +175,13 @@ export function CollapsibleApprovalProcess({
 }) {
   return (
     <div className="mb-6">
-      <div className="bg-white rounded-xl shadow-lg backdrop-blur-sm">
+      <div className="bg-card rounded-xl shadow-lg backdrop-blur-sm border">
         <div className="p-6">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-lg font-medium text-gray-900">Approval Process</h3>
+            <h3 className="text-lg font-medium">Approval Process</h3>
             <button
               onClick={() => setIsTimelineOpen(!isTimelineOpen)}
-              className="flex items-center text-gray-500 hover:text-gray-700 text-sm"
+              className="flex items-center text-muted-foreground hover:text-foreground text-sm"
             >
               {isTimelineOpen ? (
                 <>
@@ -200,7 +200,7 @@ export function CollapsibleApprovalProcess({
           {isTimelineOpen ? (
             <SimpleApprovalTimeline />
           ) : (
-            <div className="mt-2 text-sm text-gray-500 flex items-center overflow-x-auto pb-2">
+            <div className="mt-2 text-sm text-muted-foreground flex items-center overflow-x-auto pb-2">
               <div className="flex items-center mr-4">
                 <div className="w-4 h-4 rounded-full bg-blue-500 mr-2 flex items-center justify-center">
                   <span className="text-white text-[10px]">1</span>
@@ -209,21 +209,21 @@ export function CollapsibleApprovalProcess({
               </div>
               <ChevronRight className="h-3 w-3 mx-1 opacity-50" />
               <div className="flex items-center mr-4">
-                <div className="w-4 h-4 rounded-full bg-gray-400 mr-2 flex items-center justify-center">
+                <div className="w-4 h-4 rounded-full bg-gray-400 dark:bg-gray-600 mr-2 flex items-center justify-center">
                   <span className="text-white text-[10px]">2</span>
                 </div>
                 <span>Dept. Manager</span>
               </div>
               <ChevronRight className="h-3 w-3 mx-1 opacity-50" />
               <div className="flex items-center mr-4">
-                <div className="w-4 h-4 rounded-full bg-gray-400 mr-2 flex items-center justify-center">
+                <div className="w-4 h-4 rounded-full bg-gray-400 dark:bg-gray-600 mr-2 flex items-center justify-center">
                   <span className="text-white text-[10px]">3</span>
                 </div>
                 <span>Finance</span>
               </div>
               <ChevronRight className="h-3 w-3 mx-1 opacity-50" />
               <div className="flex items-center">
-                <div className="w-4 h-4 rounded-full bg-gray-400 mr-2 flex items-center justify-center">
+                <div className="w-4 h-4 rounded-full bg-gray-400 dark:bg-gray-600 mr-2 flex items-center justify-center">
                   <span className="text-white text-[10px]">4</span>
                 </div>
                 <span>Procurement</span>

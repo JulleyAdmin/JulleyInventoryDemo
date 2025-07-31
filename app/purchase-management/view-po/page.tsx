@@ -142,16 +142,16 @@ const samplePOs = [
 ]
 
 const statusConfig = {
-  draft: { label: "Draft", color: "bg-gray-100 text-gray-800", icon: FileText },
-  issued: { label: "Issued", color: "bg-blue-100 text-blue-800", icon: CheckCircle },
-  acknowledged: { label: "Acknowledged", color: "bg-green-100 text-green-800", icon: CheckCircle },
-  cancelled: { label: "Cancelled", color: "bg-red-100 text-red-800", icon: X },
+  draft: { label: "Draft", color: "bg-muted text-muted-foreground", icon: FileText },
+  issued: { label: "Issued", color: "bg-blue-500/10 text-blue-500 dark:bg-blue-500/20 dark:text-blue-400", icon: CheckCircle },
+  acknowledged: { label: "Acknowledged", color: "bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400", icon: CheckCircle },
+  cancelled: { label: "Cancelled", color: "bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-400", icon: X },
 }
 
 const riskConfig = {
-  low: { color: "text-green-600", bg: "bg-green-50" },
-  medium: { color: "text-yellow-600", bg: "bg-yellow-50" },
-  high: { color: "text-red-600", bg: "bg-red-50" },
+  low: { color: "text-green-600 dark:text-green-400", bg: "bg-green-500/10 dark:bg-green-500/20" },
+  medium: { color: "text-yellow-600 dark:text-yellow-400", bg: "bg-yellow-500/10 dark:bg-yellow-500/20" },
+  high: { color: "text-red-600 dark:text-red-400", bg: "bg-red-500/10 dark:bg-red-500/20" },
 }
 
 export default function ViewPurchaseOrders() {
@@ -230,14 +230,14 @@ export default function ViewPurchaseOrders() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto p-6 max-w-7xl">
         <div className="space-y-6">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Purchase Orders</h1>
-              <p className="text-gray-600 mt-1">Track and manage all purchase orders</p>
+              <h1 className="text-3xl font-bold">Purchase Orders</h1>
+              <p className="text-muted-foreground mt-1">Track and manage all purchase orders</p>
             </div>
             <div className="flex items-center gap-4">
               <Badge variant="outline" className="flex items-center gap-2">
@@ -257,7 +257,7 @@ export default function ViewPurchaseOrders() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="relative flex-1 min-w-[300px]">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                     <Input
                       placeholder="Search by PO No, Vendor, or PR..."
                       value={searchTerm}
@@ -405,14 +405,14 @@ export default function ViewPurchaseOrders() {
                     {filteredPOs.map((po) => (
                       <TableRow 
                         key={po.id} 
-                        className="cursor-pointer hover:bg-gray-50"
+                        className="cursor-pointer hover:bg-muted/50"
                         onClick={() => setSelectedPO(po)}
                       >
                         <TableCell className="font-mono font-medium">{po.id}</TableCell>
                         <TableCell>
                           <div>
                             <div className="font-medium">{po.vendor}</div>
-                            <div className="text-sm text-gray-500">{po.vendorGSTIN}</div>
+                            <div className="text-sm text-muted-foreground">{po.vendorGSTIN}</div>
                           </div>
                         </TableCell>
                         <TableCell>{format(po.poDate, "MMM d, yyyy")}</TableCell>
@@ -428,7 +428,7 @@ export default function ViewPurchaseOrders() {
                               {po.linkedPR}
                             </Badge>
                           ) : (
-                            <span className="text-gray-400">-</span>
+                            <span className="text-muted-foreground">-</span>
                           )}
                         </TableCell>
                         <TableCell>
@@ -438,7 +438,7 @@ export default function ViewPurchaseOrders() {
                               Linked
                             </Badge>
                           ) : (
-                            <span className="text-gray-400">Pending</span>
+                            <span className="text-muted-foreground">Pending</span>
                           )}
                         </TableCell>
                         <TableCell>
@@ -500,7 +500,7 @@ export default function ViewPurchaseOrders() {
                                           <p className="mt-1">{format(po.deliveryDate, "PPP")}</p>
                                         </div>
                                         <div>
-                                          <Label className="text-sm font-medium text-gray-500">Payment Terms</Label>
+                                          <Label className="text-sm font-medium text-muted-foreground">Payment Terms</Label>
                                           <p className="mt-1">{po.paymentTerms}</p>
                                         </div>
                                         <div>
@@ -510,11 +510,11 @@ export default function ViewPurchaseOrders() {
                                       </div>
                                       
                                       <div>
-                                        <Label className="text-sm font-medium text-gray-500">Delivery Location</Label>
+                                        <Label className="text-sm font-medium text-muted-foreground">Delivery Location</Label>
                                         <p className="mt-1">{po.deliveryLocation}</p>
                                       </div>
                                       
-                                      <div className="bg-gray-50 p-4 rounded-lg">
+                                      <div className="bg-muted/50 p-4 rounded-lg">
                                         <div className="grid grid-cols-2 gap-4 text-sm">
                                           <div className="flex justify-between">
                                             <span>Subtotal:</span>
@@ -562,47 +562,47 @@ export default function ViewPurchaseOrders() {
                                     <TabsContent value="insights" className="space-y-6 mt-6">
                                       <div className="space-y-4">
                                         <div className="flex items-center gap-2">
-                                          <Sparkles className="h-5 w-5 text-blue-600" />
+                                          <Sparkles className="h-5 w-5 text-blue-500 dark:text-blue-400" />
                                           <h3 className="font-medium">Tara AI Insights</h3>
                                         </div>
                                         
                                         <div className="grid grid-cols-2 gap-4">
-                                          <div className="p-4 bg-blue-50 rounded-lg">
+                                          <div className="p-4 bg-blue-500/10 dark:bg-blue-500/20 rounded-lg">
                                             <div className="flex items-center gap-2 mb-2">
-                                              <Clock className="h-4 w-4 text-blue-600" />
-                                              <span className="font-medium text-blue-900">Delivery ETA</span>
+                                              <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                              <span className="font-medium text-blue-900 dark:text-blue-100">Delivery ETA</span>
                                             </div>
-                                            <p className="text-blue-800">{po.taraInsights.deliveryETA}</p>
+                                            <p className="text-blue-800 dark:text-blue-200">{po.taraInsights.deliveryETA}</p>
                                           </div>
                                           
-                                          <div className="p-4 bg-green-50 rounded-lg">
+                                          <div className="p-4 bg-green-500/10 dark:bg-green-500/20 rounded-lg">
                                             <div className="flex items-center gap-2 mb-2">
-                                              <Building2 className="h-4 w-4 text-green-600" />
-                                              <span className="font-medium text-green-900">Vendor Rating</span>
+                                              <Building2 className="h-4 w-4 text-green-600 dark:text-green-400" />
+                                              <span className="font-medium text-green-900 dark:text-green-100">Vendor Rating</span>
                                             </div>
-                                            <p className="text-green-800">{po.taraInsights.vendorRating}/5.0</p>
+                                            <p className="text-green-800 dark:text-green-200">{po.taraInsights.vendorRating}/5.0</p>
                                           </div>
                                           
-                                          <div className="p-4 bg-yellow-50 rounded-lg">
+                                          <div className="p-4 bg-yellow-500/10 dark:bg-yellow-500/20 rounded-lg">
                                             <div className="flex items-center gap-2 mb-2">
-                                              <AlertTriangle className="h-4 w-4 text-yellow-600" />
-                                              <span className="font-medium text-yellow-900">Risk Level</span>
+                                              <AlertTriangle className="h-4 w-4 text-yellow-600 dark:text-yellow-400" />
+                                              <span className="font-medium text-yellow-900 dark:text-yellow-100">Risk Level</span>
                                             </div>
-                                            <p className="text-yellow-800 capitalize">{po.taraInsights.riskLevel}</p>
+                                            <p className="text-yellow-800 dark:text-yellow-200 capitalize">{po.taraInsights.riskLevel}</p>
                                           </div>
                                           
-                                          <div className="p-4 bg-purple-50 rounded-lg">
+                                          <div className="p-4 bg-purple-500/10 dark:bg-purple-500/20 rounded-lg">
                                             <div className="flex items-center gap-2 mb-2">
-                                              <FileText className="h-4 w-4 text-purple-600" />
-                                              <span className="font-medium text-purple-900">Price Variance</span>
+                                              <FileText className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+                                              <span className="font-medium text-purple-900 dark:text-purple-100">Price Variance</span>
                                             </div>
-                                            <p className="text-purple-800">{po.taraInsights.priceVariance}</p>
+                                            <p className="text-purple-800 dark:text-purple-200">{po.taraInsights.priceVariance}</p>
                                           </div>
                                         </div>
                                         
-                                        <div className="p-4 bg-gray-50 rounded-lg">
+                                        <div className="p-4 bg-muted/50 rounded-lg">
                                           <h4 className="font-medium mb-2">Recommendations</h4>
-                                          <ul className="text-sm text-gray-600 space-y-1">
+                                          <ul className="text-sm text-muted-foreground space-y-1">
                                             <li>• Consider splitting large orders for better delivery reliability</li>
                                             <li>• Vendor has 95% on-time delivery rate in last 6 months</li>
                                             <li>• Price is within 5% of market average</li>

@@ -7,6 +7,7 @@ import { TopNavigation } from "@/components/layout/top-navigation"
 import { Sidebar } from "@/components/layout/sidebar"
 import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation"
 import { Toaster } from "@/components/ui/toaster"
+import { EventBoundary } from "@/components/event-boundary"
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -39,7 +40,9 @@ export function MainLayout({ children }: MainLayoutProps) {
             </div>
           </div>
 
-          <main className="p-6">{children}</main>
+          <EventBoundary>
+            <main className="p-6">{children}</main>
+          </EventBoundary>
         </div>
       </div>
 

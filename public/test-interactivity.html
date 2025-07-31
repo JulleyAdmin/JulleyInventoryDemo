@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UI Interactivity Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-container { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin-top: 10px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>UI Interactivity Test</h1>
+    
+    <div class="test-container">
+        <h2>Test 1: Button Click Events</h2>
+        <button onclick="testClick(1)">Test Button 1</button>
+        <button onclick="testClick(2)">Test Button 2</button>
+        <button onclick="testClick(3)">Test Button 3</button>
+        <div class="result" id="result1">Click any button to test...</div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test 2: Event Propagation</h2>
+        <div onclick="testPropagation('parent')">
+            Parent Div
+            <button onclick="testPropagation('child'); event.stopPropagation();">Child Button</button>
+        </div>
+        <div class="result" id="result2">Click parent or child...</div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test 3: Form Elements</h2>
+        <input type="text" id="testInput" placeholder="Type here..." onkeyup="testInput()">
+        <select onchange="testSelect(this.value)">
+            <option>Select an option</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+        </select>
+        <div class="result" id="result3">Interact with form elements...</div>
+    </div>
+    
+    <script>
+        function testClick(num) {
+            document.getElementById('result1').innerHTML = `✓ Button ${num} clicked successfully!`;
+            console.log(`Button ${num} clicked`);
+        }
+        
+        function testPropagation(element) {
+            document.getElementById('result2').innerHTML = `✓ ${element} clicked!`;
+            console.log(`${element} clicked`);
+        }
+        
+        function testInput() {
+            const value = document.getElementById('testInput').value;
+            document.getElementById('result3').innerHTML = `✓ Input value: ${value}`;
+        }
+        
+        function testSelect(value) {
+            document.getElementById('result3').innerHTML = `✓ Selected: ${value}`;
+        }
+        
+        // Test if EventBoundary is working
+        setTimeout(() => {
+            console.log('Checking for EventBoundary functionality...');
+            const buttons = document.querySelectorAll('button');
+            console.log(`Found ${buttons.length} buttons`);
+            
+            buttons.forEach((btn, index) => {
+                if (btn.dataset.eventBoundary) {
+                    console.log(`✓ Button ${index + 1} has EventBoundary`);
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -270,14 +270,14 @@ export default function CreatePurchaseOrder() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto p-6 max-w-7xl">
         <div className="space-y-8">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Create Purchase Order</h1>
-              <p className="text-gray-600 mt-1">{poNumber} (Draft)</p>
+              <h1 className="text-3xl font-bold">Create Purchase Order</h1>
+              <p className="text-muted-foreground mt-1">{poNumber} (Draft)</p>
             </div>
             <div className="flex items-center gap-4">
               <Badge variant="outline" className="flex items-center gap-2">
@@ -317,7 +317,7 @@ export default function CreatePurchaseOrder() {
                     id="po-number"
                     value={poNumber}
                     readOnly
-                    className="bg-gray-50"
+                    className="bg-muted/50"
                   />
                 </div>
                 <div className="space-y-2">
@@ -350,8 +350,8 @@ export default function CreatePurchaseOrder() {
                               >
                                 <div className="flex flex-col">
                                   <span className="font-medium">{vendor.name}</span>
-                                  <span className="text-sm text-gray-500">GSTIN: {vendor.gstin}</span>
-                                  <span className="text-sm text-gray-500">{vendor.address}</span>
+                                  <span className="text-sm text-muted-foreground">GSTIN: {vendor.gstin}</span>
+                                  <span className="text-sm text-muted-foreground">{vendor.address}</span>
                                 </div>
                               </CommandItem>
                             ))}
@@ -439,8 +439,8 @@ export default function CreatePurchaseOrder() {
                                 >
                                   <div className="flex flex-col">
                                     <span className="font-medium">{pr.id}</span>
-                                    <span className="text-sm text-gray-500">{pr.title}</span>
-                                    <span className="text-sm text-gray-500">₹{pr.amount.toLocaleString()}</span>
+                                    <span className="text-sm text-muted-foreground">{pr.title}</span>
+                                    <span className="text-sm text-muted-foreground">₹{pr.amount.toLocaleString()}</span>
                                   </div>
                                 </CommandItem>
                               ))}
@@ -466,7 +466,7 @@ export default function CreatePurchaseOrder() {
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button variant="ghost" size="icon" className="h-6 w-6 p-0">
-                            <Info className="h-4 w-4 text-gray-500" />
+                            <Info className="h-4 w-4 text-muted-foreground" />
                           </Button>
                         </TooltipTrigger>
                         <TooltipContent>
@@ -538,7 +538,7 @@ export default function CreatePurchaseOrder() {
                                         >
                                           <div className="flex flex-col">
                                             <span>{product.name}</span>
-                                            <span className="text-sm text-gray-500">₹{product.price.toFixed(2)}</span>
+                                            <span className="text-sm text-muted-foreground">₹{product.price.toFixed(2)}</span>
                                           </div>
                                         </CommandItem>
                                       ))}
@@ -643,7 +643,7 @@ export default function CreatePurchaseOrder() {
                             className="opacity-0 group-hover:opacity-100 transition-opacity"
                             disabled={lineItems.length <= 1}
                           >
-                            <Trash2 className="h-4 w-4 text-gray-500" />
+                            <Trash2 className="h-4 w-4 text-muted-foreground" />
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -689,7 +689,7 @@ export default function CreatePurchaseOrder() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+                  <div className="bg-muted/50 p-4 rounded-lg space-y-2">
                     <div className="flex justify-between text-sm">
                       <span>Subtotal:</span>
                       <span>₹{subtotal.toFixed(2)}</span>
@@ -784,7 +784,7 @@ export default function CreatePurchaseOrder() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <div className="border-2 border-dashed border-border rounded-lg p-6 text-center hover:border-muted-foreground transition-colors">
                   <input
                     type="file"
                     multiple
@@ -794,11 +794,11 @@ export default function CreatePurchaseOrder() {
                     accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
                   />
                   <label htmlFor="file-upload" className="cursor-pointer">
-                    <Paperclip className="h-8 w-8 mx-auto text-gray-400 mb-2" />
-                    <p className="text-sm text-gray-600">
+                    <Paperclip className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                    <p className="text-sm text-muted-foreground">
                       Click to upload files or drag and drop
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       PDF, DOC, DOCX, XLS, XLSX, Images up to 10MB each
                     </p>
                   </label>
@@ -811,7 +811,7 @@ export default function CreatePurchaseOrder() {
                       {attachments.map((file, index) => (
                         <li
                           key={index}
-                          className="flex items-center justify-between text-sm p-2 rounded-md bg-gray-50 border"
+                          className="flex items-center justify-between text-sm p-2 rounded-md bg-muted/50 border"
                         >
                           <div className="flex items-center">
                             <Paperclip className="h-3 w-3 mr-2 opacity-70" />
@@ -842,7 +842,7 @@ export default function CreatePurchaseOrder() {
           <Card>
             <CardContent className="p-6">
               <div className="flex justify-between items-center">
-                <Button variant="ghost" className="gap-2 text-gray-600 hover:text-gray-900">
+                <Button variant="ghost" className="gap-2 text-muted-foreground hover:text-foreground">
                   <X className="h-4 w-4" />
                   Cancel
                 </Button>

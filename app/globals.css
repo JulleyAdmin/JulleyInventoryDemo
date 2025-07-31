@@ -350,3 +350,43 @@ textarea {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity, transform;
   /* Explicitly exclude pointer-events from transitions */
 }
+
+/* Ensure main content area is interactive */
+main {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Fix for interactive elements */
+button, 
+a, 
+input, 
+select, 
+textarea,
+[role="button"],
+[role="tab"],
+[role="menuitem"] {
+  position: relative;
+  cursor: pointer;
+  pointer-events: auto !important;
+}
+
+/* Prevent invisible overlays */
+.fixed,
+.absolute {
+  pointer-events: none;
+}
+
+.fixed > *,
+.absolute > * {
+  pointer-events: auto;
+}
+
+/* Ensure dropdowns and modals work */
+[data-radix-portal],
+[role="dialog"],
+[role="menu"] {
+  z-index: 50;
+  pointer-events: auto !important;
+}

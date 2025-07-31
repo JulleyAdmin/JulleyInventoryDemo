@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useEffect, useState } from "react"
 
 type Theme = "light" | "dark" | "julley-brand" | "azure-cloud" | "emerald-forest" | "lavender-dream"
 
@@ -15,44 +16,62 @@ interface ThemeProviderState {
 }
 
 const initialState: ThemeProviderState = {
-  theme: "light",
+  theme: "julley-brand",
   setTheme: () => null,
 }
 
 const ThemeProviderContext = React.createContext<ThemeProviderState>(initialState)
 
-export function ThemeProvider({ children, defaultTheme = "light" }: ThemeProviderProps) {
-  // Initialize theme from localStorage or default - prevents hydration mismatch
-  const [theme, setTheme] = React.useState<Theme>(() => {
-    // This runs only on client side
-    if (typeof window !== "undefined") {
-      const savedTheme = localStorage.getItem("theme") as Theme
-      return savedTheme || defaultTheme
+export function ThemeProvider({ children, defaultTheme = "julley-brand" }: ThemeProviderProps) {
+  // Start with default theme to avoid hydration mismatch
+  const [theme, setTheme] = useState<Theme>(defaultTheme)
+  const [mounted, setMounted] = useState(false)
+
+  // Only access localStorage after mounting
+  useEffect(() => {
+    setMounted(true)
+    const savedTheme = localStorage.getItem("theme") as Theme
+    if (savedTheme) {
+      setTheme(savedTheme)
     }
-    return defaultTheme
-  })
+  }, [])
 
-  // Set theme class and save to localStorage
-  React.useLayoutEffect(() => {
+  // Update DOM and localStorage when theme changes
+  useEffect(() => {
+    if (!mounted) return
+
     const root = window.document.documentElement
-
+    
     // Remove all theme classes
     root.classList.remove("light", "dark", "julley-brand", "azure-cloud", "emerald-forest", "lavender-dream")
-
+    
     // Add the current theme class
     root.classList.add(theme)
-
-    // Save theme to localStorage
+    
+    // Save to localStorage
     localStorage.setItem("theme", theme)
-  }, [theme])
+  }, [theme, mounted])
 
   const value = React.useMemo(
     () => ({
       theme,
-      setTheme,
+      setTheme: (newTheme: Theme) => {
+        if (mounted) {
+          setTheme(newTheme)
+        }
+      },
     }),
-    [theme],
+    [theme, mounted]
   )
+
+  // Prevent flash of incorrect theme
+  if (!mounted) {
+    return (
+      <ThemeProviderContext.Provider value={initialState}>
+        <div suppressHydrationWarning>{children}</div>
+      </ThemeProviderContext.Provider>
+    )
+  }
 
   return <ThemeProviderContext.Provider value={value}>{children}</ThemeProviderContext.Provider>
 }

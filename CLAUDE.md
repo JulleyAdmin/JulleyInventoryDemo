@@ -9,10 +9,23 @@ JulleyOnline is a Next.js 15 inventory management system with a modular, pay-per
 ## Essential Commands
 
 ### Development
-- `npm run dev` - Start development server
+- `npm run dev` - Start development server (standard mode)
+- `npm run dev:wsl` - Start development server optimized for WSL2 (recommended for Windows users)
+- `npm run dev:host` - Start development server on all network interfaces
 - `npm run build` - Build for production (ignores ESLint/TypeScript errors via next.config.mjs)
 - `npm run start` - Start production server
 - `npm run lint` - Run Next.js linting
+
+### WSL2 Development Notes
+If you're using WSL2 on Windows, use `npm run dev:wsl` which:
+- Automatically binds to all network interfaces (0.0.0.0)
+- Provides accessible URLs (127.0.0.1 and WSL IP)
+- Clears Next.js cache for clean startup
+- Shows helpful connection information
+
+Access the application from Windows browser using:
+- http://127.0.0.1:3000 (recommended)
+- http://[WSL-IP]:3000 (shown in console output)
 
 ### Type Checking
 - TypeScript is configured with strict mode enabled

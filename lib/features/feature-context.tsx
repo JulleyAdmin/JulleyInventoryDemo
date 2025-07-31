@@ -1,6 +1,6 @@
 "use client"
 
-import React, { createContext, useContext, useState, useEffect } from "react"
+import React, { createContext, useContext, useState, useEffect, useMemo } from "react"
 
 interface FeatureContextType {
   enabledFeatures: string[]
@@ -35,24 +35,32 @@ const DEFAULT_ENABLED_FEATURES = [
 ] // All features enabled by default
 
 export function FeatureProvider({ children }: { children: React.ReactNode }) {
-  const [enabledFeatures, setEnabledFeaturesState] = useState<string[]>(DEFAULT_ENABLED_FEATURES)
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    // For now, always use all features enabled
-    setEnabledFeaturesState(DEFAULT_ENABLED_FEATURES)
-    localStorage.setItem("enabledFeatures", JSON.stringify(DEFAULT_ENABLED_FEATURES))
-  }, [])
+  const [enabledFeatures, setEnabledFeaturesState] = useState<string[]>(() => {
+    // Initialize from localStorage only once on mount
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("enabledFeatures")
+      if (saved) {
+        try {
+          return JSON.parse(saved)
+        } catch {
+          return DEFAULT_ENABLED_FEATURES
+        }
+      }
+    }
+    return DEFAULT_ENABLED_FEATURES
+  })
 
   // Save to localStorage when features change
   useEffect(() => {
-    localStorage.setItem("enabledFeatures", JSON.stringify(enabledFeatures))
+    if (typeof window !== "undefined") {
+      localStorage.setItem("enabledFeatures", JSON.stringify(enabledFeatures))
+    }
   }, [enabledFeatures])
 
   const toggleFeature = (featureId: string, enabled: boolean) => {
     setEnabledFeaturesState((prev) => {
       if (enabled) {
-        return [...prev, featureId]
+        return prev.includes(featureId) ? prev : [...prev, featureId]
       } else {
         return prev.filter((id) => id !== featureId)
       }
@@ -67,18 +75,18 @@ export function FeatureProvider({ children }: { children: React.ReactNode }) {
     return enabledFeatures.includes(featureId)
   }
 
-  return (
-    <FeatureContext.Provider
-      value={{
-        enabledFeatures,
-        toggleFeature,
-        setEnabledFeatures,
-        isFeatureEnabled,
-      }}
-    >
-      {children}
-    </FeatureContext.Provider>
+  // Memoize context value to prevent unnecessary re-renders
+  const value = useMemo(
+    () => ({
+      enabledFeatures,
+      toggleFeature,
+      setEnabledFeatures,
+      isFeatureEnabled,
+    }),
+    [enabledFeatures]
   )
+
+  return <FeatureContext.Provider value={value}>{children}</FeatureContext.Provider>
 }
 
 export function useFeatures() {
@@ -89,7 +97,5 @@ export function useFeatures() {
   return context
 }
 
-export function useFeatureFlag(featureId: string) {
-  const { isFeatureEnabled } = useFeatures()
-  return isFeatureEnabled(featureId)
-}
+// Alias for backward compatibility
+export const useFeatureFlag = useFeatures

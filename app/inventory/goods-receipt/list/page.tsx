@@ -12,15 +12,31 @@ import Link from "next/link"
 import { RouteGuard } from "@/lib/features/route-guard"
 
 // Replace the local mockGRs with import from centralized data
-import { mockGRs } from "@/data/grn-data"
+import { grnData, vendorData } from "@/data/grn-data"
+import { format } from "date-fns"
 
 // Remove the local mockGRs definition and use the imported one
 
 export default function GRListPage() {
   const [searchQuery, setSearchQuery] = useState("")
 
+  // Transform grnData to match the expected format
+  const transformedGRs = grnData.map(grn => {
+    const vendor = vendorData.find(v => v.id === grn.vendor)
+    return {
+      id: grn.id,
+      date: format(new Date(grn.receiptDate), "yyyy-MM-dd"),
+      vendor: vendor?.name || grn.vendor,
+      poNumber: grn.poReference,
+      items: grn.items.length,
+      amount: grn.grandTotal,
+      status: grn.status,
+      documentType: grn.poReference ? "PO-Based" : "Direct"
+    }
+  })
+
   // Filter GRs based on search query
-  const filteredGRs = mockGRs.filter(
+  const filteredGRs = transformedGRs.filter(
     (gr) =>
       gr.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
       gr.vendor.toLowerCase().includes(searchQuery.toLowerCase()) ||
