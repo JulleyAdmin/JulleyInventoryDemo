@@ -8,6 +8,7 @@ import { Sidebar } from "@/components/layout/sidebar"
 import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation"
 import { Toaster } from "@/components/ui/toaster"
 import { EventBoundary } from "@/components/event-boundary"
+import { RouteMonitor } from "@/components/route-monitor"
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -47,6 +48,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       </div>
 
       <Toaster />
+      <RouteMonitor />
     </div>
   )
 }

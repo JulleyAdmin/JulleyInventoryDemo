@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -18,7 +19,14 @@ import { format } from "date-fns"
 // Remove the local mockGRs definition and use the imported one
 
 export default function GRListPage() {
+  const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
+
+  // Backup navigation handler
+  const handleNewGRClick = () => {
+    console.log('[GR List] Navigating to new GR entry')
+    router.push('/inventory/goods-receipt')
+  }
 
   // Transform grnData to match the expected format
   const transformedGRs = grnData.map(grn => {
@@ -54,8 +62,13 @@ export default function GRListPage() {
             <h1 className="text-3xl font-bold tracking-tight">Goods Receipt List</h1>
             <p className="text-muted-foreground">View and manage all goods receipt notes</p>
           </div>
-          <Button asChild>
-            <Link href="/inventory/goods-receipt">
+          <Button 
+            asChild 
+            className="action-button" 
+            data-button-action="new-gr"
+            onClick={handleNewGRClick}
+          >
+            <Link href="/inventory/goods-receipt" prefetch={false}>
               <Plus className="h-4 w-4 mr-2" />
               New GR Entry
             </Link>

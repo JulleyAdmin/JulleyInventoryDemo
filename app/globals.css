@@ -390,3 +390,48 @@ textarea,
   z-index: 50;
   pointer-events: auto !important;
 }
+
+/* Ensure navigation links work */
+nav a {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+  display: block;
+  text-decoration: none;
+}
+
+/* Remove any blocking overlays from navigation */
+nav * {
+  pointer-events: inherit;
+}
+
+/* Ensure sidebar is not blocked */
+aside,
+[data-sidebar] {
+  position: relative;
+  z-index: 20;
+}
+
+/* Debug: Visual feedback for clickable links */
+nav a:hover {
+  opacity: 0.8;
+  transform: translateX(2px);
+}
+
+/* Fix for New GR Entry button and similar action buttons */
+button[data-button-action], 
+button:has(a),
+.action-button {
+  position: relative;
+  z-index: 15;
+  pointer-events: auto !important;
+}
+
+button:has(a) a {
+  position: relative;
+  z-index: 16;
+  pointer-events: auto !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
