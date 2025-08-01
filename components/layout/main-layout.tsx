@@ -4,11 +4,12 @@ import * as React from "react"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { TopNavigation } from "@/components/layout/top-navigation"
-import { Sidebar } from "@/components/layout/sidebar"
+import { SidebarOptimized } from "@/components/layout/sidebar-optimized"
 import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation"
 import { Toaster } from "@/components/ui/toaster"
-import { EventBoundary } from "@/components/event-boundary"
+import { EventBoundaryOptimized } from "@/components/event-boundary-optimized"
 import { RouteMonitor } from "@/components/route-monitor"
+import { PerformanceMonitor } from "@/components/performance-monitor"
 
 interface MainLayoutProps {
   children: React.ReactNode
@@ -22,7 +23,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       <TopNavigation />
 
       <div className="flex flex-1">
-        <Sidebar collapsed={sidebarCollapsed} />
+        <SidebarOptimized collapsed={sidebarCollapsed} />
 
         <div className="flex-1 overflow-auto">
           <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4 h-12">
@@ -41,14 +42,18 @@ export function MainLayout({ children }: MainLayoutProps) {
             </div>
           </div>
 
-          <EventBoundary>
-            <main className="p-6">{children}</main>
-          </EventBoundary>
+          <EventBoundaryOptimized>
+            <React.Suspense fallback={null}>
+              <main className="p-6">{children}</main>
+            </React.Suspense>
+          </EventBoundaryOptimized>
         </div>
       </div>
 
       <Toaster />
-      <RouteMonitor />
+      {/* Temporarily disabled to stop compilation loop */}
+      {/* <RouteMonitor /> */}
+      {/* <PerformanceMonitor /> */}
     </div>
   )
 }

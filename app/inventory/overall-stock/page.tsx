@@ -63,8 +63,8 @@ import React from "react"
 import { useFeatureFlag } from "@/lib/features/feature-context"
 import { getStockStatus, getPolicySettings } from "@/lib/inventory/stock-calculations"
 
-// Create a component for the in-transit inventory details
-function IntransitDetails({ item }) {
+// Create a memoized component for the in-transit inventory details
+const IntransitDetails = React.memo(function IntransitDetails({ item }: { item: any }) {
   // Calculate total intransit quantity
   const totalIntransit = item.quantity_intransit
 
@@ -149,10 +149,10 @@ function IntransitDetails({ item }) {
       )}
     </div>
   )
-}
+})
 
-// Create a component for the allocated inventory details
-function AllocatedDetails({ item }) {
+// Create a memoized component for the allocated inventory details
+const AllocatedDetails = React.memo(function AllocatedDetails({ item }: { item: any }) {
   // Calculate total allocated quantity
   const totalAllocated = item.quantity_allocated
 
@@ -261,7 +261,7 @@ function AllocatedDetails({ item }) {
       )}
     </div>
   )
-}
+})
 
 // Create a component for the channel inventory details
 function ChannelDetails({ item }) {

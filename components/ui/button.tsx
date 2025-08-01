@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.98] transform-gpu",
   {
     variants: {
       variant: {
@@ -39,17 +39,38 @@ export interface ButtonProps
   asChild?: boolean
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    )
-  }
+const Button = React.memo(
+  React.forwardRef<HTMLButtonElement, ButtonProps>(
+    ({ className, variant, size, asChild = false, onClick, ...props }, ref) => {
+      // Memoize the className computation
+      const computedClassName = React.useMemo(
+        () => cn(buttonVariants({ variant, size, className })),
+        [variant, size, className]
+      )
+
+      // Wrap onClick in useCallback to prevent recreating the handler
+      const handleClick = React.useCallback(
+        (e: React.MouseEvent<HTMLButtonElement>) => {
+          // Add haptic feedback for better perceived performance
+          if ('vibrate' in navigator) {
+            navigator.vibrate(10)
+          }
+          onClick?.(e)
+        },
+        [onClick]
+      )
+
+      const Comp = asChild ? Slot : "button"
+      return (
+        <Comp
+          className={computedClassName}
+          ref={ref}
+          onClick={asChild ? onClick : handleClick}
+          {...props}
+        />
+      )
+    }
+  )
 )
 Button.displayName = "Button"
 

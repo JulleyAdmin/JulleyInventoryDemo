@@ -1,0 +1,772 @@
+
+> my-v0-project@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.2.4
+   - Local:        http://localhost:3000
+   - Network:      http://10.255.255.254:3000
+   - Environments: .env.local
+   - Experiments (use with caution):
+     ✓ scrollRestoration
+
+ ✓ Starting...
+ ✓ Ready in 53.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 48.4s (1285 modules)
+ HEAD / 200 in 50547ms
+ ✓ Compiled in 3.4s (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1880ms (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1830ms (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1983ms (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1739ms (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1744ms (601 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ○ Compiling /inventory ...
+ ✓ Compiled /inventory in 4.1s (1406 modules)
+ GET /inventory 200 in 5029ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (660 modules)
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (660 modules)
+ GET /inventory 200 in 283ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1889ms (660 modules)
+ GET /inventory 200 in 263ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ○ Compiling /inventory/overall-stock ...
+ ✓ Compiled /inventory/overall-stock in 10.2s (3458 modules)
+ GET /inventory/overall-stock 200 in 10925ms
+ GET /inventory/overall-stock 200 in 275ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (1684 modules)
+ GET /inventory/overall-stock 200 in 294ms
+ ○ Compiling /inventory/stock-health ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled /inventory/stock-health in 8.2s (4400 modules)
+ GET /inventory/stock-health 200 in 9741ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ GET /inventory/stock-health 200 in 311ms
+ ✓ Compiled in 2.3s (2162 modules)
+ GET /inventory/stock-health 200 in 281ms
+ ✓ Compiled in 2s (2162 modules)
+ GET /inventory/stock-health 200 in 247ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2162 modules)
+ GET /inventory/stock-health 200 in 264ms
+ ✓ Compiled in 2.1s (2162 modules)
+ GET /inventory/stock-health 200 in 237ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2162 modules)
+ GET /inventory/stock-health 200 in 275ms
+ ✓ Compiled in 3.3s (2162 modules)
+ GET /inventory/stock-health 200 in 367ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (2162 modules)
+ GET /inventory/stock-health 200 in 259ms
+ ✓ Compiled in 2.1s (2162 modules)
+ GET /inventory/stock-health 200 in 321ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2162 modules)
+ GET /inventory/stock-health 200 in 245ms
+ ✓ Compiled in 2.1s (2162 modules)
+ GET /inventory/stock-health 200 in 457ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 4.1s (2162 modules)
+ GET /inventory/stock-health 200 in 467ms
+ ✓ Compiled in 2.5s (2162 modules)
+ GET /inventory/stock-health 200 in 359ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2162 modules)
+ GET /inventory/stock-health 200 in 299ms
+ ○ Compiling /inventory/stock-issue ...
+ ✓ Compiled /inventory/stock-issue in 3.2s (4399 modules)
+ GET /inventory/stock-issue 200 in 3915ms
+ ✓ Compiled in 2.7s (2167 modules)
+ GET /inventory/stock-issue 200 in 258ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ○ Compiling /inventory/stock-issue/create ...
+ ✓ Compiled /inventory/stock-issue/create in 6.6s (4458 modules)
+ GET /inventory/stock-issue/create 200 in 7209ms
+ GET /inventory/stock-issue/create 200 in 1332ms
+ ✓ Compiled in 2.5s (2188 modules)
+ GET /inventory/stock-issue/create 200 in 367ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2188 modules)
+ GET /inventory/stock-issue 200 in 579ms
+ GET /inventory/stock-issue 200 in 239ms
+ GET /inventory/stock-health 200 in 248ms
+ ✓ Compiled in 2.1s (2188 modules)
+ GET /inventory/stock-health 200 in 305ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2188 modules)
+ GET /inventory/stock-health 200 in 243ms
+ ✓ Compiled in 1722ms (2188 modules)
+ GET /inventory/stock-health 200 in 233ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1987ms (2188 modules)
+ GET /inventory/stock-health 200 in 272ms
+ ○ Compiling /inventory/count ...
+ ✓ Compiled /inventory/count in 6.4s (4625 modules)
+ GET /inventory/count 200 in 6716ms
+ GET /inventory/count 200 in 397ms
+ ✓ Compiled in 2.7s (2268 modules)
+ GET /inventory/count 200 in 275ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2268 modules)
+ GET /inventory/count 200 in 248ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ○ Compiling /inventory/goods-receipt/list ...
+ ✓ Compiled /inventory/goods-receipt/list in 7.6s (4620 modules)
+ GET /inventory/goods-receipt/list 200 in 8226ms
+ GET /inventory/goods-receipt/list 200 in 240ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ○ Compiling /inventory/goods-receipt ...
+ ✓ Compiled /inventory/goods-receipt in 3.2s (4619 modules)
+ GET /inventory/goods-receipt 200 in 3734ms
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 265ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 238ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 228ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 274ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 233ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 250ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 273ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 242ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 245ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (2277 modules)
+ GET /inventory/goods-receipt 200 in 294ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (2277 modules)
+ GET /inventory/goods-receipt 200 in 270ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (2277 modules)
+ GET /inventory/goods-receipt 200 in 298ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 361ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.5s (2277 modules)
+ GET /inventory/goods-receipt 200 in 279ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 226ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 243ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.6s (2277 modules)
+ GET /inventory/goods-receipt 200 in 286ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 263ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 286ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1827ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 240ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1796ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 241ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 305ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 294ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1920ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 311ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 244ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 311ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 325ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 305ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 310ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1877ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 231ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 315ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 302ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1739ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 226ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1806ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 231ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1737ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 233ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1744ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 229ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1896ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1964ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 269ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 327ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 273ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1764ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 239ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 324ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 278ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1791ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 238ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1819ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1977ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 236ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 291ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1889ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 236ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 413ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 334ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1863ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 237ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1974ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 249ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1917ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 267ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1843ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 242ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1969ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 245ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1961ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 230ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 459ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.5s (2277 modules)
+ GET /inventory/goods-receipt 200 in 332ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 225ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 234ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 388ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 318ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 272ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1732ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 254ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1701ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 231ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1820ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 236ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1757ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 231ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1844ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 254ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 256ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 335ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1979ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 238ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 309ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 277ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 248ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 287ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1949ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 246ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 305ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1925ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 294ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1697ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 237ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 261ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 243ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1900ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 225ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1973ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 228ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 336ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 379ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.4s (2277 modules)
+ GET /inventory/goods-receipt 200 in 330ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 360ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1665ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 215ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1597ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 212ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 264ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1760ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 234ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1696ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 225ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1695ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 222ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1715ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 220ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1794ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1990ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 223ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 269ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1743ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 225ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1975ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 230ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1893ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 227ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1711ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 221ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1944ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 240ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 250ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1859ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 231ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 540ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1938ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 239ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1824ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 248ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1904ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 296ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1822ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 235ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1780ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 228ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 240ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.3s (2277 modules)
+ GET /inventory/goods-receipt 200 in 357ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.9s (2277 modules)
+ GET /inventory/goods-receipt 200 in 307ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 1886ms (2277 modules)
+ GET /inventory/goods-receipt 200 in 353ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2s (2277 modules)
+ GET /inventory/goods-receipt 200 in 259ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
+ ✓ Compiled in 2.1s (2277 modules)
+ GET /inventory/goods-receipt 200 in 244ms
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Can't resolve '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in '/mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo'
+<w> while resolving '/mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs' in /mnt/c/Users/DIPEN SHAH/Julley_IM_TTPL_Demo as file
+<w>  at resolve commonjs /mnt/c/Users/DIPEN%20SHAH/Julley_IM_TTPL_Demo/next.config.mjs
