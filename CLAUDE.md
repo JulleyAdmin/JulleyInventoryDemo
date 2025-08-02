@@ -40,16 +40,22 @@ The application follows Next.js App Router conventions in the `/app` directory:
 - **Root Layout**: `app/layout.tsx` - Provides theme and feature providers
 - **Home**: `app/page.tsx` - Redirects to `/inventory`
 - **Main Module**: `app/inventory/` - Core inventory management with submodules:
-  - `admin/` - Admin functions (item-location mapping, policies)
+  - `admin/` - Admin functions (item-location mapping, vendor management, policies)
   - `count/` - Inventory counting and cycle counting
   - `goods-receipt/` - GRN management
+  - `invoice-management/` - Invoice processing with OCR and GST calculations
   - `item-master/` - Product master data with tabbed interface
   - `overall-stock/` - Stock overview and analytics
   - `returns-management/` - Returns processing
   - `stock-health/` - Stock health monitoring
   - `stock-issue/` - Stock issuing workflows
   - `stock-transfer/` - Inter-warehouse transfers
+  - `transfers/` - Additional transfer workflows (basic, simple, minimal)
   - `valuation/` - Financial valuation reports
+- **Additional Modules**:
+  - `app/gate-management/` - Security and gate operations (inward, outward, visitors)
+  - `app/purchase-management/` - Purchase requisitions and approval workflows
+  - `app/platform-utilities/` - Data management and barcode/QR operations
 
 ### Modular Feature System
 The application uses a sophisticated feature flag system defined in `lib/features/feature-config.ts`:
@@ -60,13 +66,17 @@ The application uses a sophisticated feature flag system defined in `lib/feature
 - Goods Receipt Notes (₹500/month) - Depends on Purchase Orders
 
 **Operations:**
-- Stock Issues, Stock Transfers, Inventory Count, Returns Management
+- Stock Issues (₹400/month), Stock Transfers (₹400/month), Inventory Count (₹800/month)
+- Returns Management (₹300/month), Purchase Management (₹600/month)
+- Invoice Management (₹800/month), Vendor Management (₹1000/month)
+- Gate Management (₹800/month) with sub-features for inward/outward/visitors
 
 **Reports & Analytics:**
-- Inventory Classification (ABC analysis), Valuation Reports
+- Inventory Classification (₹1200/month) - ABC analysis, classification rules
+- Valuation Reports (₹600/month) - Financial valuation and reporting
 
 **System Features:**
-- User Management, Notifications, Audit Logs
+- User Management (₹300/month), Notifications (₹200/month), Audit Logs (₹200/month)
 
 Feature dependencies are enforced, and pricing is calculated automatically.
 
@@ -82,13 +92,14 @@ Feature dependencies are enforced, and pricing is calculated automatically.
 - **Utilities**: `/lib/` contains business logic and feature management
 
 ### Key Technology Stack
-- **Frontend**: Next.js 15, React 19, TypeScript (strict mode)
-- **Styling**: Tailwind CSS with custom shadcn/ui configuration
-- **Forms**: React Hook Form with Zod validation
-- **Tables**: TanStack Table for complex data grids
+- **Frontend**: Next.js 15 (App Router), React 18.3+, TypeScript 5+ (strict mode)
+- **Styling**: Tailwind CSS 3.4+ with shadcn/ui and Radix UI primitives
+- **Forms**: React Hook Form with Zod validation and input-otp for barcode input
+- **Tables**: TanStack Table for complex data grids with resizable panels
 - **Charts**: Recharts for analytics and reporting
-- **Export**: ExcelJS and jsPDF for data export functionality
+- **Export**: ExcelJS, jsPDF, and xlsx for multi-format data export
 - **Drag & Drop**: react-beautiful-dnd for interactive UIs
+- **Additional**: date-fns for date handling, Sonner for notifications, cmdk for command palette
 
 ## Development Patterns
 
@@ -122,9 +133,19 @@ Feature dependencies are enforced, and pricing is calculated automatically.
 
 ## Important Notes
 
-- The application is designed for multi-warehouse inventory management
-- Features can be independently enabled/disabled based on subscription
-- Voice assistant integration is available for navigation
+- The application is designed for multi-warehouse, multi-organization inventory management
+- Features can be independently enabled/disabled based on subscription with automatic dependency validation
+- Voice assistant integration is available for navigation (see `components/voice-assistant/`)
 - Dark mode support is implemented via next-themes
 - All forms support barcode/QR code input where applicable
 - Export functionality is available for Excel and PDF formats
+- Build configuration ignores TypeScript/ESLint errors in development (see next.config.mjs)
+- Performance optimizations include module splitting, caching, and WSL2 compatibility
+
+## Performance and Development Notes
+
+- Uses React strict mode and Next.js filesystem caching for optimal development experience
+- Webpack optimizations include chunk splitting and vendor bundling
+- WSL2 development support with network interface binding and cache clearing
+- Performance monitoring components available in `components/performance-monitor.tsx`
+- Hydration issues are handled with specialized boundary components

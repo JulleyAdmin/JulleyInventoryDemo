@@ -1,13 +1,9 @@
-import type { Metadata } from "next"
+"use client"
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Scan, Printer, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-
-export const metadata: Metadata = {
-  title: "Scans & Labels | Platform Utilities",
-  description: "Barcode, QR code, and label management tools",
-}
 
 export default function ScansLabelsPage() {
   return (
@@ -29,19 +25,24 @@ export default function ScansLabelsPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-4">
-        <Link href="/platform-utilities/scans-labels/barcode-qr-center" className="cursor-pointer">
-          <Card className="h-full transition-all hover:shadow-md">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium">Barcode & QR Code Center</CardTitle>
-              <Scan className="h-5 w-5 text-primary" />
-            </CardHeader>
-            <CardContent>
-              <CardDescription>
-                Generate, manage, and print barcodes and QR codes for inventory items and more.
-              </CardDescription>
-            </CardContent>
-          </Card>
-        </Link>
+        <Card className="h-full transition-all hover:shadow-md">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-lg font-medium">Barcode & QR Code Center</CardTitle>
+            <Scan className="h-5 w-5 text-primary" />
+          </CardHeader>
+          <CardContent>
+            <CardDescription>
+              Generate, manage, and print barcodes and QR codes for inventory items and more.
+            </CardDescription>
+            <div className="mt-4">
+              <Button asChild>
+                <Link href="/platform-utilities/scans-labels/barcode-qr-center">
+                  Open Center
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
         <Card className="h-full transition-all hover:shadow-md">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-lg font-medium">Label Designer</CardTitle>
