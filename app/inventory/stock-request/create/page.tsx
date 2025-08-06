@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge"
 import { Plus, Trash2, Save, Send, Package, ArrowLeft, Calendar } from "lucide-react"
 import { departments, mockProductDetails } from "@/data/stock-request-data"
+import { mockDepartmentAllocations } from "@/data/department-allocation-data"
 import { RouteGuard } from "@/lib/features/route-guard"
 import { format } from "date-fns"
 import { mockItems } from "@/data/item-master-data"
@@ -24,6 +25,7 @@ interface RequestItem {
   uom: string
   priority: "Low" | "Medium" | "High"
   purpose: string
+  allocatedQty?: number
 }
 
 function StockRequestCreateContent() {
@@ -92,11 +94,21 @@ function StockRequestCreateContent() {
     ))
   }
 
+  // Helper function to get allocated quantity for a department-product combination
+  const getAllocatedQuantity = (department: string, productId: string) => {
+    const allocation = mockDepartmentAllocations.find(
+      alloc => alloc.department === department && alloc.product_id === productId && alloc.status === "Active"
+    )
+    return allocation?.monthly_allocation || 0
+  }
+
   const selectProductForItem = (itemId: string, product: any) => {
+    const allocatedQty = getAllocatedQuantity(requestingDepartment, product.id)
     updateItem(itemId, {
       productId: product.id,
       productName: product.name,
-      uom: "PCS" // Default UOM since baseUom doesn't exist in mockItems
+      uom: "PCS", // Default UOM since baseUom doesn't exist in mockItems
+      allocatedQty: allocatedQty
     })
   }
 
@@ -251,6 +263,7 @@ function StockRequestCreateContent() {
                   <TableRow>
                     <TableHead>Item</TableHead>
                     <TableHead>Quantity Required</TableHead>
+                    <TableHead>Allocated Qty</TableHead>
                     <TableHead>UOM</TableHead>
                     <TableHead>Priority</TableHead>
                     <TableHead>Purpose</TableHead>
@@ -295,9 +308,14 @@ function StockRequestCreateContent() {
                           type="number"
                           value={item.quantityRequired}
                           onChange={(e) => updateItem(item.id, { quantityRequired: parseInt(e.target.value) || 1 })}
-                          className="w-24"
+                          className={`w-24 ${item.allocatedQty && item.quantityRequired > item.allocatedQty ? 'border-orange-500 bg-orange-50' : ''}`}
                           min="1"
                         />
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="bg-muted px-2 py-1 rounded text-sm font-medium">
+                          {item.allocatedQty || 0}
+                        </div>
                       </TableCell>
                       <TableCell>{item.uom}</TableCell>
                       <TableCell>

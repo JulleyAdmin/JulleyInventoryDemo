@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import { Trash2, Search } from "lucide-react"
+import { mockDepartmentAllocations } from "@/data/department-allocation-data"
 
 // Mock inventory items for dropdown with rates
 const inventoryItems = [
@@ -35,7 +36,7 @@ const issueReasons = [
   "Other",
 ]
 
-export function StockIssueItemsTable({ items = [], updateItems, showAddButton = false }) {
+export function StockIssueItemsTable({ items = [], updateItems, showAddButton = false, department = "" }) {
   // Initialize local state from props only once
   const [localItems, setLocalItems] = useState(items)
   const [searchTerm, setSearchTerm] = useState("")
@@ -45,6 +46,24 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
 
   // Check if any items have requestQuantity to show the column
   const hasRequestQuantity = localItems.some(item => item.requestQuantity !== undefined)
+
+  // Helper function to get allocated quantity for a department-product combination
+  const getAllocatedQuantity = (dept: string, productCode: string) => {
+    if (!dept || !productCode) return 0
+    // Map product code back to product ID for allocation lookup
+    const productIdMap: { [key: string]: string } = {
+      "ITM001": "prod001", "ITM002": "prod002", "ITM003": "prod003",
+      "ITM004": "prod004", "ITM005": "prod005", "ITM006": "prod006",
+      "ITM007": "prod007", "ITM008": "prod008", "ITM009": "prod009", "ITM010": "prod010"
+    }
+    const productId = productIdMap[productCode]
+    if (!productId) return 0
+    
+    const allocation = mockDepartmentAllocations.find(
+      alloc => alloc.department === dept && alloc.product_id === productId && alloc.status === "Active"
+    )
+    return allocation?.monthly_allocation || 0
+  }
 
   // Update local items when props change, but only if they're different
   useEffect(() => {
@@ -159,6 +178,7 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
               <TableHead className="w-[120px]">Item Code</TableHead>
               <TableHead className="w-[180px]">Item Name</TableHead>
               <TableHead className="w-[100px]">Current Stock</TableHead>
+              <TableHead className="w-[90px]">Allocated Qty</TableHead>
               {hasRequestQuantity && <TableHead className="w-[90px]">Request Qty</TableHead>}
               <TableHead className="w-[100px]">Issue Qty</TableHead>
               <TableHead className="w-[80px]">Unit</TableHead>
@@ -174,7 +194,7 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
               <TableRow key={item.id || index}>
                 {item.isNew ? (
                   <>
-                    <TableCell colSpan={hasRequestQuantity ? 4 : 3}>
+                    <TableCell colSpan={hasRequestQuantity ? 5 : 4}>
                       <div className="relative w-3/4" ref={(el) => (searchInputRefs.current[index] = el)}>
                         <div className="flex items-center border rounded-full h-8 px-3">
                           <Search className="h-4 w-4 mr-2 text-muted-foreground" />
@@ -299,6 +319,11 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
                         <span className={item.currentStock > 0 ? "text-green-600" : "text-red-600"}>
                           {item.currentStock || 0}
                         </span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-center bg-muted px-2 py-1 rounded text-sm font-medium">
+                        {getAllocatedQuantity(department, item.code) || 0}
                       </div>
                     </TableCell>
                     {hasRequestQuantity && (

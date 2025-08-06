@@ -63,6 +63,7 @@ const PAGE_ICONS = {
   "Location Master": MapPin,
   "Item-Supplier Mapping": Link2,
   "Item-Location Mapping": Building,
+  "Department Allocation": Users,
   "Vendor Management": Users,
   // Purchase Management
   "Create PR": FilePlus,
@@ -129,6 +130,7 @@ const workspaces = [
           { name: "Location Master", href: "/inventory/admin/location-master", feature: "coreInventory" },
           { name: "Item-Supplier Mapping", href: "/inventory/admin/item-supplier-mapping", feature: "coreInventory" },
           { name: "Item-Location Mapping", href: "/inventory/admin/item-location-mapping", feature: "coreInventory" },
+          { name: "Department Allocation", href: "/inventory/admin/department-allocation", feature: "coreInventory" },
           { name: "Vendor Management", href: "/inventory/admin/vendor-management", feature: "vendorManagement" },
         ],
       },

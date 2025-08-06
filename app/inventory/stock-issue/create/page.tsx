@@ -224,6 +224,7 @@ export default function CreateStockIssuePage() {
             items={formData.items}
             updateItems={(items) => updateFormData("items", items)}
             showAddButton={false} // Hide any add button at the bottom
+            department={formData.department}
           />
         </div>
       </div>
