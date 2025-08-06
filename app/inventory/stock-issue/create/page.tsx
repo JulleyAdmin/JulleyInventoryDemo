@@ -6,7 +6,7 @@ import { StickyActionBar } from "@/components/ui/sticky-action-bar"
 import { Button } from "@/components/ui/button"
 import { useToast } from "@/components/ui/use-toast"
 import { StockIssueItemsTable } from "@/components/inventory/stock-issue-items-table"
-import { IssueDetailsSection } from "@/components/inventory/stock-issue-details"
+import { IssueDetailsSectionEnhanced } from "@/components/inventory/stock-issue-details-enhanced"
 import { ApprovalSection } from "@/components/inventory/stock-issue-approval"
 import { useRouter } from "next/navigation"
 import { AlertCircle, ArrowLeft, Calendar } from "lucide-react"
@@ -56,8 +56,8 @@ export default function CreateStockIssuePage() {
       errors.push("Department is required")
     }
 
-    if (!formData.requestedBy) {
-      errors.push("Requestor information is required")
+    if (!formData.approvedBy) {
+      errors.push("Approved by name is required")
     }
 
     // Check if any items are missing reasons
@@ -203,7 +203,7 @@ export default function CreateStockIssuePage() {
             <span className="text-lg font-medium">Issue Details</span>
           </AccordionTrigger>
           <AccordionContent className="px-4 py-4 pt-2">
-            <IssueDetailsSection
+            <IssueDetailsSectionEnhanced
               formData={formData}
               updateFormData={updateFormData}
               validationErrors={validationErrors}

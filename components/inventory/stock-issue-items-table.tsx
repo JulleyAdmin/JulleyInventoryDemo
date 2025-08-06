@@ -43,6 +43,9 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
   const [activeDropdownIndex, setActiveDropdownIndex] = useState(null)
   const searchInputRefs = useRef({})
 
+  // Check if any items have requestQuantity to show the column
+  const hasRequestQuantity = localItems.some(item => item.requestQuantity !== undefined)
+
   // Update local items when props change, but only if they're different
   useEffect(() => {
     // Deep comparison to avoid unnecessary updates
@@ -85,6 +88,20 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
 
   const handleItemChange = (index, field, value) => {
     const updatedItems = [...localItems]
+    
+    // If changing quantity, validate against current stock
+    if (field === 'quantity') {
+      const item = updatedItems[index]
+      const currentStock = item.currentStock || 0
+      const requestQuantity = item.requestQuantity || 9999
+      
+      // Don't allow quantity to exceed current stock or request quantity
+      const maxAllowed = Math.min(currentStock, requestQuantity)
+      if (currentStock > 0 && value > maxAllowed) {
+        value = maxAllowed
+      }
+    }
+    
     updatedItems[index] = {
       ...updatedItems[index],
       [field]: value,
@@ -141,7 +158,9 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
             <TableRow>
               <TableHead className="w-[120px]">Item Code</TableHead>
               <TableHead className="w-[180px]">Item Name</TableHead>
-              <TableHead className="w-[100px]">Quantity</TableHead>
+              <TableHead className="w-[100px]">Current Stock</TableHead>
+              {hasRequestQuantity && <TableHead className="w-[90px]">Request Qty</TableHead>}
+              <TableHead className="w-[100px]">Issue Qty</TableHead>
               <TableHead className="w-[80px]">Unit</TableHead>
               <TableHead className="w-[120px]">Rate</TableHead>
               <TableHead className="w-[100px]">Returnable</TableHead>
@@ -155,100 +174,72 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
               <TableRow key={item.id || index}>
                 {item.isNew ? (
                   <>
-                  <TableCell colSpan={2}>
+                    <TableCell colSpan={hasRequestQuantity ? 4 : 3}>
                       <div className="relative w-3/4" ref={(el) => (searchInputRefs.current[index] = el)}>
                         <div className="flex items-center border rounded-full h-8 px-3">
-                        <Search className="h-4 w-4 mr-2 text-muted-foreground" />
-                        <input
-                          type="text"
-                          placeholder="Search for an item..."
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          onFocus={() => handleSearchFocus(index)}
+                          <Search className="h-4 w-4 mr-2 text-muted-foreground" />
+                          <input
+                            type="text"
+                            placeholder="Search for an item..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onFocus={() => handleSearchFocus(index)}
                             className="w-full h-full border-none focus:outline-none text-sm bg-transparent"
-                        />
-                      </div>
-                      {activeDropdownIndex === index && (
-                        <div className="absolute z-10 w-full mt-1 border rounded-md bg-background shadow-md">
-                          <div className="max-h-[200px] overflow-y-auto">
-                            {filteredItems.length === 0 ? (
-                              <div className="p-2 text-sm text-muted-foreground">No items found</div>
-                            ) : (
-                              <div className="divide-y">
-                                {filteredItems.map((invItem) => (
-                                  <div
-                                    key={invItem.code}
-                                    className="p-2 hover:bg-muted cursor-pointer text-sm"
-                                    onClick={() => handleSelectItem(index, invItem.code)}
-                                  >
-                                    <div className="font-medium">{invItem.code}</div>
-                                    <div>{invItem.name}</div>
-                                      <div className="text-xs text-muted-foreground">
-                                        Rate: ₹{invItem.rate ? invItem.rate.toLocaleString() : '0'}
-                                      </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
+                          />
+                        </div>
+                        {activeDropdownIndex === index && (
+                          <div className="absolute z-10 w-full mt-1 border rounded-md bg-background shadow-md">
+                            <div className="max-h-[200px] overflow-y-auto">
+                              {filteredItems.length === 0 ? (
+                                <div className="p-2 text-sm text-muted-foreground">No items found</div>
+                              ) : (
+                                <div className="divide-y">
+                                  {filteredItems.map((invItem) => (
+                                    <div
+                                      key={invItem.code}
+                                      className="p-2 hover:bg-muted cursor-pointer text-sm"
+                                      onClick={() => handleSelectItem(index, invItem.code)}
+                                    >
+                                      <div className="font-medium">{invItem.code}</div>
+                                      <div>{invItem.name}</div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
                           </div>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        type="number"
+                        min="1"
+                        max={item.currentStock || 9999}
+                        value={item.quantity || 1}
+                        onChange={(e) => handleItemChange(index, "quantity", Number.parseInt(e.target.value) || 1)}
+                        className={`h-8 ${(item.quantity || 0) > (item.currentStock || 0) && item.currentStock ? 'border-red-500 bg-red-50' : ''}`}
+                      />
+                      {(item.quantity || 0) > (item.currentStock || 0) && item.currentStock && (
+                        <div className="text-xs text-red-500 mt-1">
+                          Exceeds stock ({item.currentStock || 0})
                         </div>
                       )}
-                    </div>
-                  </TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell>
-                      <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="h-8 w-8">
-                        <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Remove</span>
-                      </Button>
-                    </TableCell>
-                  </>
-                ) : (
-                  <>
-                    <TableCell>
-                      <Input
-                        value={item.itemCode || ""}
-                        onChange={(e) => handleItemChange(index, "itemCode", e.target.value)}
-                        className="h-8"
-                      />
                     </TableCell>
                     <TableCell>
-                      <div className="w-[180px]">
-                      <Input
-                        value={item.itemName || ""}
-                        onChange={(e) => handleItemChange(index, "itemName", e.target.value)}
-                        className="h-8"
-                      />
-                      </div>
+                      <Select value={item.unit || "EA"} onValueChange={(value) => handleItemChange(index, "unit", value)}>
+                        <SelectTrigger className="h-8">
+                          <SelectValue placeholder="Unit" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="EA">EA</SelectItem>
+                          <SelectItem value="KG">KG</SelectItem>
+                          <SelectItem value="LTR">LTR</SelectItem>
+                          <SelectItem value="BOX">BOX</SelectItem>
+                          <SelectItem value="PKT">PKT</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </TableCell>
-                <TableCell>
-                  <Input
-                    type="number"
-                    min="1"
-                    value={item.quantity || 1}
-                    onChange={(e) => handleItemChange(index, "quantity", Number.parseInt(e.target.value) || 1)}
-                    className="h-8"
-                  />
-                </TableCell>
-                <TableCell>
-                  <Select value={item.unit || "EA"} onValueChange={(value) => handleItemChange(index, "unit", value)}>
-                    <SelectTrigger className="h-8">
-                      <SelectValue placeholder="Unit" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="EA">EA</SelectItem>
-                      <SelectItem value="KG">KG</SelectItem>
-                      <SelectItem value="LTR">LTR</SelectItem>
-                      <SelectItem value="BOX">BOX</SelectItem>
-                      <SelectItem value="PKT">PKT</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </TableCell>
                     <TableCell>
                       <Input
                         type="number"
@@ -268,34 +259,121 @@ export function StockIssueItemsTable({ items = [], updateItems, showAddButton = 
                         />
                       </div>
                     </TableCell>
-                <TableCell>
-                  <Select value={item.reason || ""} onValueChange={(value) => handleItemChange(index, "reason", value)}>
-                    <SelectTrigger className="h-8">
-                      <SelectValue placeholder="Select reason" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {issueReasons.map((reason) => (
-                        <SelectItem key={reason} value={reason}>
-                          {reason}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </TableCell>
-                <TableCell>
-                  <Input
-                    value={item.notes || ""}
-                    onChange={(e) => handleItemChange(index, "notes", e.target.value)}
-                    className="h-8"
-                    placeholder="Optional notes"
-                  />
-                </TableCell>
-                <TableCell>
-                  <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="h-8 w-8">
-                    <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Remove</span>
-                  </Button>
-                </TableCell>
+                    <TableCell>
+                      <Select value={item.reason || ""} onValueChange={(value) => handleItemChange(index, "reason", value)}>
+                        <SelectTrigger className="h-8">
+                          <SelectValue placeholder="Select reason" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {issueReasons.map((reason) => (
+                            <SelectItem key={reason} value={reason}>
+                              {reason}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        value={item.notes || ""}
+                        onChange={(e) => handleItemChange(index, "notes", e.target.value)}
+                        className="h-8"
+                        placeholder="Optional notes"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      {!item.requestQuantity && (
+                        <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="h-8 w-8">
+                          <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Remove</span>
+                        </Button>
+                      )}
+                    </TableCell>
+                  </>
+                ) : (
+                  <>
+                    <TableCell>{item.code}</TableCell>
+                    <TableCell>{item.name}</TableCell>
+                    <TableCell>
+                      <div className="text-center font-medium">
+                        <span className={item.currentStock > 0 ? "text-green-600" : "text-red-600"}>
+                          {item.currentStock || 0}
+                        </span>
+                      </div>
+                    </TableCell>
+                    {hasRequestQuantity && (
+                      <TableCell>
+                        <div className="text-center bg-muted px-2 py-1 rounded text-sm font-medium">
+                          {item.requestQuantity || 0}
+                        </div>
+                      </TableCell>
+                    )}
+                    <TableCell>
+                      <Input
+                        type="number"
+                        min="0"
+                        max={Math.min(item.currentStock || 0, item.requestQuantity || 9999)}
+                        value={item.quantity || ""}
+                        onChange={(e) => handleItemChange(index, "quantity", parseInt(e.target.value) || 0)}
+                        className={`h-8 w-20 ${(item.quantity || 0) > (item.currentStock || 0) ? 'border-red-500 bg-red-50' : ''}`}
+                        placeholder="0"
+                      />
+                      {(item.quantity || 0) > (item.currentStock || 0) && (
+                        <div className="text-xs text-red-500 mt-1">
+                          Exceeds stock ({item.currentStock || 0})
+                        </div>
+                      )}
+                    </TableCell>
+                    <TableCell>{item.unit}</TableCell>
+                    <TableCell>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={item.rate || ""}
+                        onChange={(e) => handleItemChange(index, "rate", parseFloat(e.target.value) || 0)}
+                        className="h-8"
+                        placeholder="0.00"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center justify-center">
+                        <Switch
+                          checked={item.returnable || false}
+                          onCheckedChange={(checked) => handleItemChange(index, "returnable", checked)}
+                        />
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Select value={item.reason || ""} onValueChange={(value) => handleItemChange(index, "reason", value)}>
+                        <SelectTrigger className="h-8">
+                          <SelectValue placeholder="Select reason" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {issueReasons.map((reason) => (
+                            <SelectItem key={reason} value={reason}>
+                              {reason}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </TableCell>
+                    <TableCell>
+                      <Input
+                        value={item.notes || ""}
+                        onChange={(e) => handleItemChange(index, "notes", e.target.value)}
+                        className="h-8"
+                        placeholder="Optional notes"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      {!item.requestQuantity && (
+                        <Button variant="ghost" size="icon" onClick={() => handleRemoveItem(index)} className="h-8 w-8">
+                          <Trash2 className="h-4 w-4" />
+                          <span className="sr-only">Remove</span>
+                        </Button>
+                      )}
+                    </TableCell>
                   </>
                 )}
               </TableRow>

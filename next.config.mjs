@@ -30,6 +30,9 @@ const nextConfig = {
     'lucide-react': {
       transform: 'lucide-react/dist/esm/icons/{{member}}',
     },
+    '@radix-ui/react-*': {
+      transform: '@radix-ui/{{matches}}/dist/index.js',
+    },
   },
   // Webpack optimizations
   webpack: (config, { dev, isServer }) => {
@@ -41,12 +44,9 @@ const nextConfig = {
         ignored: ['**/node_modules', '**/.git', '**/.next', '**/dev.log', '**/server.log'],
       }
       config.cache = {
-        type: 'filesystem',
-        buildDependencies: {
-          config: [new URL('./next.config.mjs', import.meta.url).pathname],
-        },
+        type: 'memory',
       }
-      // Fix chunk loading issues
+      // Enhanced chunk loading for better performance
       config.optimization = {
         ...config.optimization,
         runtimeChunk: 'single',
@@ -64,6 +64,29 @@ const nextConfig = {
               test: /[\\/]node_modules[\\/]/,
               priority: -10,
               name: 'vendor',
+              chunks: 'initial',
+            },
+            // Separate chunk for UI components
+            radixui: {
+              test: /[\\/]node_modules[\\/]@radix-ui[\\/]/,
+              name: 'radix-ui',
+              priority: 10,
+              chunks: 'all',
+            },
+            // Separate chunk for icons
+            lucide: {
+              test: /[\\/]node_modules[\\/]lucide-react[\\/]/,
+              name: 'lucide-icons',
+              priority: 5,
+              chunks: 'all',
+            },
+            // Separate chunk for data processing
+            utils: {
+              test: /[\\/](lib|utils)[\\/]/,
+              name: 'utils',
+              priority: 0,
+              chunks: 'all',
+              minSize: 0,
             },
             common: {
               minChunks: 3,

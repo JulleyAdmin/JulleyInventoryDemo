@@ -35,29 +35,51 @@ const DEFAULT_ENABLED_FEATURES = [
 ] // All features enabled by default
 
 export function FeatureProvider({ children }: { children: React.ReactNode }) {
-  const [enabledFeatures, setEnabledFeaturesState] = useState<string[]>(() => {
-    // Initialize from localStorage only once on mount
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("enabledFeatures")
-      if (saved) {
+  const [enabledFeatures, setEnabledFeaturesState] = useState<string[]>(DEFAULT_ENABLED_FEATURES)
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  // Async initialization to prevent blocking
+  useEffect(() => {
+    const initializeFeatures = async () => {
+      if (typeof window !== "undefined") {
         try {
-          return JSON.parse(saved)
-        } catch {
-          return DEFAULT_ENABLED_FEATURES
+          const saved = localStorage.getItem("enabledFeatures")
+          if (saved) {
+            const parsed = JSON.parse(saved)
+            setEnabledFeaturesState(parsed)
+          }
+        } catch (error) {
+          console.warn("Failed to parse feature settings:", error)
         }
       }
+      setIsLoaded(true)
     }
-    return DEFAULT_ENABLED_FEATURES
-  })
 
-  // Save to localStorage when features change
+    initializeFeatures()
+  }, [])
+
+  // Debounced save to localStorage to prevent excessive writes
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("enabledFeatures", JSON.stringify(enabledFeatures))
-    }
-  }, [enabledFeatures])
+    if (!isLoaded) return
 
-  const toggleFeature = (featureId: string, enabled: boolean) => {
+    const timeoutId = setTimeout(() => {
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.setItem("enabledFeatures", JSON.stringify(enabledFeatures))
+        } catch (error) {
+          console.warn("Failed to save feature settings:", error)
+        }
+      }
+    }, 100)
+
+    return () => clearTimeout(timeoutId)
+  }, [enabledFeatures, isLoaded])
+
+  // Create feature set for O(1) lookups
+  const featureSet = useMemo(() => new Set(enabledFeatures), [enabledFeatures])
+
+  // Memoize individual functions to prevent recreation
+  const stableToggleFeature = React.useCallback((featureId: string, enabled: boolean) => {
     setEnabledFeaturesState((prev) => {
       if (enabled) {
         return prev.includes(featureId) ? prev : [...prev, featureId]
@@ -65,25 +87,25 @@ export function FeatureProvider({ children }: { children: React.ReactNode }) {
         return prev.filter((id) => id !== featureId)
       }
     })
-  }
+  }, [])
 
-  const setEnabledFeatures = (features: string[]) => {
+  const stableSetEnabledFeatures = React.useCallback((features: string[]) => {
     setEnabledFeaturesState(features)
-  }
+  }, [])
 
-  const isFeatureEnabled = (featureId: string) => {
-    return enabledFeatures.includes(featureId)
-  }
+  const stableIsFeatureEnabled = React.useCallback((featureId: string) => {
+    return featureSet.has(featureId)
+  }, [featureSet])
 
   // Memoize context value to prevent unnecessary re-renders
   const value = useMemo(
     () => ({
       enabledFeatures,
-      toggleFeature,
-      setEnabledFeatures,
-      isFeatureEnabled,
+      toggleFeature: stableToggleFeature,
+      setEnabledFeatures: stableSetEnabledFeatures,
+      isFeatureEnabled: stableIsFeatureEnabled,
     }),
-    [enabledFeatures]
+    [enabledFeatures, stableToggleFeature, stableSetEnabledFeatures, stableIsFeatureEnabled]
   )
 
   return <FeatureContext.Provider value={value}>{children}</FeatureContext.Provider>

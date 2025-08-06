@@ -1,9 +1,41 @@
 "use client"
 
 import * as React from "react"
-import dynamic from "next/dynamic"
 import { usePathname } from "next/navigation"
-import { Boxes, ChevronDown, ChevronUp, FileText, IndianRupee, Package, Settings, Shield, ShoppingCart, Truck, FilePlus, FileCheck, LogIn, LogOut, Users, BarChart3, UserCheck, Home, Layers, Activity, ArrowRightLeft, FileOutput, Undo2, Calculator, TrendingUp, Upload, MapPin, Link2, Building, Cog, Eye, PlusCircle, List, Target } from "lucide-react"
+import { 
+  Boxes, 
+  FileText, 
+  IndianRupee, 
+  Package, 
+  Settings, 
+  Shield, 
+  ShoppingCart, 
+  Truck,
+  FilePlus, 
+  FileCheck, 
+  LogIn, 
+  LogOut, 
+  Users, 
+  BarChart3, 
+  UserCheck, 
+  Home, 
+  Layers, 
+  Activity, 
+  ArrowRightLeft, 
+  FileOutput, 
+  Undo2, 
+  Calculator, 
+  TrendingUp, 
+  MapPin, 
+  Link2,
+  HelpCircle, 
+  Building, 
+  Cog, 
+  Eye, 
+  PlusCircle, 
+  List, 
+  Target 
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useFeatures } from "@/lib/features/feature-context"
 import { NavigationLink } from "@/components/navigation/navigation-link"
@@ -15,6 +47,7 @@ const PAGE_ICONS = {
   "Overall Stock": Layers,
   "Stock Health": Activity,
   "Stock Transfer": ArrowRightLeft,
+  "Stock Request": HelpCircle,
   "Stock Issue": FileOutput,
   "Returns Management": Undo2,
   "Inventory Count": Calculator,
@@ -58,6 +91,7 @@ const workspaces = [
           { name: "Overall Stock", href: "/inventory/overall-stock", feature: "coreInventory" },
           { name: "Stock Health", href: "/inventory/stock-health", feature: "valuationReports" },
           { name: "Stock Transfer", href: "/inventory/stock-transfer", feature: "stockTransfers" },
+          { name: "Stock Request", href: "/inventory/stock-request", feature: "stockIssues" },
           { name: "Stock Issue", href: "/inventory/stock-issue", feature: "stockIssues" },
           { name: "Returns Management", href: "/inventory/returns-management", feature: "returnsManagement" },
           { name: "Inventory Count", href: "/inventory/count", feature: "inventoryCount" },

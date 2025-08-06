@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -56,7 +56,7 @@ export default function InventoryDashboard() {
   const [timeRange, setTimeRange] = useState("7days")
   const [expandedApprovals, setExpandedApprovals] = useState(false)
 
-  // Feature flags
+  // Feature flags - must be called at top level of component
   const isCoreInventoryEnabled = useFeatureFlag("coreInventory")
   const isStockIssuesEnabled = useFeatureFlag("stockIssues")
   const isStockTransfersEnabled = useFeatureFlag("stockTransfers")
@@ -65,9 +65,9 @@ export default function InventoryDashboard() {
   const isValuationEnabled = useFeatureFlag("valuationReports")
   const isInventoryCountEnabled = useFeatureFlag("inventoryCount")
 
-  // Replace the existing usage with:
-  const stockCounts = calculateStockCounts()
-  const inventoryStatusData = getInventoryStatusData()
+  // Memoized expensive calculations
+  const stockCounts = useMemo(() => calculateStockCounts(), [])
+  const inventoryStatusData = useMemo(() => getInventoryStatusData(), [])
 
   const handleRefresh = () => {
     toast({
@@ -76,8 +76,8 @@ export default function InventoryDashboard() {
     })
   }
 
-  // Filter quick actions based on enabled features
-  const getQuickActions = () => {
+  // Memoized quick actions based on enabled features
+  const quickActions = useMemo(() => {
     const actions = []
 
     if (isGoodsReceiptEnabled) {
@@ -115,15 +115,13 @@ export default function InventoryDashboard() {
     if (isReturnsEnabled) {
       actions.push({
         icon: <Truck className="mr-2 h-4 w-4 text-red-500" />,
-        label: "Process Return",
+        label: "Process Return",  
         href: "/inventory/returns-management/create",
       })
     }
 
     return actions
-  }
-
-  const quickActions = getQuickActions()
+  }, [isGoodsReceiptEnabled, isStockIssuesEnabled, isStockTransfersEnabled, isInventoryCountEnabled, isReturnsEnabled])
 
   return (
     <div className="flex flex-col gap-6">

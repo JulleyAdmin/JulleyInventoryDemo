@@ -138,3 +138,52 @@ export interface Barcode {
   printed_count: number
   status: "Active" | "Inactive"
 }
+
+// Stock Request Entities
+export interface StockRequest {
+  request_id: string // UUID
+  organization_id: string // UUID
+  request_number: string
+  requested_by: string // UUID (User ID)
+  requesting_department: string
+  request_date: string // Date
+  purpose: string
+  notes: string | null
+  status: "Draft" | "Submitted" | "Approved" | "Issued" | "Closed" | "Rejected"
+  approved_by: string | null // UUID (User ID)
+  approval_date: string | null // Date
+  created_at: string // Timestamp
+  updated_at: string // Timestamp
+}
+
+export interface StockRequestItem {
+  request_item_id: string // UUID
+  request_id: string // UUID (FK to StockRequest)
+  product_id: string // UUID (FK to Product)
+  quantity_requested: number
+  quantity_approved: number | null
+  quantity_issued: number | null
+  uom_id: string // UUID (FK to UnitOfMeasurement)
+  priority: "Low" | "Medium" | "High"
+  notes: string | null
+  status: "Pending" | "Approved" | "Partially Issued" | "Fully Issued" | "Rejected"
+}
+
+export interface StockRequestApproval {
+  approval_id: string // UUID
+  request_id: string // UUID (FK to StockRequest)
+  approver_id: string // UUID
+  approval_level: number
+  action: "Approved" | "Rejected" | "Returned"
+  comments: string | null
+  action_date: string // Timestamp
+}
+
+export interface StockRequestIssueLink {
+  link_id: string // UUID
+  request_id: string // UUID (FK to StockRequest)
+  issue_id: string // UUID (FK to StockIssue - assuming this exists)
+  quantity_issued: number
+  issue_date: string // Timestamp
+  issued_by: string // UUID
+}

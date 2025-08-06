@@ -711,7 +711,7 @@ export default function CreateInvoicePage() {
                       const totalAmount = grn.items.reduce((sum, item) => sum + calculateLineItemTotal(item).total, 0)
                       
                       return (
-                        <>
+                        <React.Fragment key={grn.id}>
                           {/* GRN Summary Row */}
                           <TableRow key={grn.id} className="bg-muted/50 cursor-pointer hover:bg-muted/70" onClick={() => toggleGrnExpansion(grn.id)}>
                             <TableCell className="font-semibold">
@@ -838,7 +838,7 @@ export default function CreateInvoicePage() {
                           </TableCell>
                         </TableRow>
                           )}
-                        </>
+                        </React.Fragment>
                       )
                     })}
                     

@@ -15,50 +15,22 @@ export function ApprovalSection({ formData, updateFormData, validationErrors }: 
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div>
-        <h3 className="font-medium mb-3">Requested By</h3>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <Label htmlFor="requested-by">
-              Name <span className="text-destructive">*</span>
-            </Label>
-            <Input
-              id="requested-by"
-              placeholder="Enter name"
-              className={`mt-1.5 ${hasError("requestor") ? "border-destructive" : ""}`}
-              value={formData.requestedBy}
-              onChange={(e) => updateFormData("requestedBy", e.target.value)}
-            />
-            {hasError("requestor") && <p className="text-xs text-destructive mt-1">Requestor name is required</p>}
-          </div>
-          <div>
-            <Label htmlFor="requested-date">Date</Label>
-            <Input
-              id="requested-date"
-              type="date"
-              className="mt-1.5"
-              value={formData.requestedDate}
-              onChange={(e) => updateFormData("requestedDate", e.target.value)}
-              readOnly
-            />
-          </div>
-        </div>
-      </div>
-
+    <div className="max-w-md">
       <div>
         <h3 className="font-medium mb-3">Approved By</h3>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <Label htmlFor="approved-by">Name</Label>
+            <Label htmlFor="approved-by">
+              Name <span className="text-destructive">*</span>
+            </Label>
             <Input
               id="approved-by"
               placeholder="Enter name"
-              className="mt-1.5"
+              className={`mt-1.5 ${hasError("approved") ? "border-destructive" : ""}`}
               value={formData.approvedBy}
               onChange={(e) => updateFormData("approvedBy", e.target.value)}
             />
-            <p className="text-xs text-muted-foreground mt-1">Optional - can be filled later</p>
+            {hasError("approved") && <p className="text-xs text-destructive mt-1">Approved by name is required</p>}
           </div>
           <div>
             <Label htmlFor="approved-date">Date</Label>
