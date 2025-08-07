@@ -23,6 +23,7 @@ import {
   Download,
   Filter,
   Package,
+  Plus,
   RefreshCw,
   ShieldAlert,
   TrendingDown,
@@ -34,6 +35,9 @@ import {
   BarChart4,
   Zap,
   CircleDollarSign,
+  Receipt,
+  Clock,
+  CheckCircle,
 } from "lucide-react"
 import { WarehouseSelector } from "@/components/inventory/warehouse-selector"
 import {
@@ -47,6 +51,7 @@ import {
 import { useFeatureFlag } from "@/lib/features/feature-context"
 import { inventoryData as modelInventoryData, productData, getProductName } from "@/data/inventory-model-data"
 import { calculateStockCounts, getInventoryStatusData } from "@/lib/inventory/stock-calculations"
+import { mockInvoices } from "@/data/invoice-data"
 
 // Remove the existing calculateStockCounts and getInventoryStatusData functions
 // They are now imported from the utility file
@@ -64,10 +69,42 @@ export default function InventoryDashboard() {
   const isReturnsEnabled = useFeatureFlag("returnsManagement")
   const isValuationEnabled = useFeatureFlag("valuationReports")
   const isInventoryCountEnabled = useFeatureFlag("inventoryCount")
+  const isInvoiceManagementEnabled = useFeatureFlag("invoiceManagement")
 
   // Memoized expensive calculations
   const stockCounts = useMemo(() => calculateStockCounts(), [])
   const inventoryStatusData = useMemo(() => getInventoryStatusData(), [])
+  
+  // Invoice analytics calculations
+  const invoiceMetrics = useMemo(() => {
+    const totalInvoices = mockInvoices.length
+    const paidInvoices = mockInvoices.filter(inv => inv.payment_status === "Paid").length
+    const pendingInvoices = mockInvoices.filter(inv => inv.payment_status === "Pending").length
+    const overdueInvoices = mockInvoices.filter(inv => inv.payment_status === "Overdue").length
+    const partialInvoices = mockInvoices.filter(inv => inv.payment_status === "Partial").length
+    
+    const totalValue = mockInvoices.reduce((sum, inv) => sum + inv.total_amount, 0)
+    const pendingValue = mockInvoices
+      .filter(inv => inv.payment_status === "Pending" || inv.payment_status === "Partial")
+      .reduce((sum, inv) => sum + inv.total_amount, 0)
+    const overdueValue = mockInvoices
+      .filter(inv => inv.payment_status === "Overdue")
+      .reduce((sum, inv) => sum + inv.total_amount, 0)
+    
+    return {
+      total: totalInvoices,
+      paid: paidInvoices,
+      pending: pendingInvoices,
+      overdue: overdueInvoices,
+      partial: partialInvoices,
+      totalValue,
+      pendingValue,
+      overdueValue,
+      paidPercentage: totalInvoices > 0 ? (paidInvoices / totalInvoices) * 100 : 0,
+      pendingPercentage: totalInvoices > 0 ? (pendingInvoices / totalInvoices) * 100 : 0,
+      overduePercentage: totalInvoices > 0 ? (overdueInvoices / totalInvoices) * 100 : 0,
+    }
+  }, [])
 
   const handleRefresh = () => {
     toast({
@@ -467,47 +504,102 @@ export default function InventoryDashboard() {
               </Card>
             )}
 
-            {/* Enhanced Inventory Status - only show if core inventory is enabled */}
-            {isCoreInventoryEnabled && (
+            {/* Invoice Management Summary - only show if invoice management is enabled */}
+            {isInvoiceManagementEnabled && (
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div>
-                      <CardTitle>Inventory Status</CardTitle>
-                      <CardDescription>Current stock levels across all warehouses</CardDescription>
+                      <CardTitle className="flex items-center gap-2">
+                        <Receipt className="h-5 w-5" />
+                        Invoices
+                      </CardTitle>
+                      <CardDescription>Payment status and financial overview</CardDescription>
                     </div>
                     <Button variant="outline" size="sm" asChild>
-                      <Link href="/inventory/overall-stock">View Details</Link>
+                      <Link href="/inventory/invoice-management/list">View All</Link>
                     </Button>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {inventoryStatusData.map((status, index) => (
-                      <div key={index} className="space-y-1">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: status.color }} />
+                            <CheckCircle className="h-4 w-4 text-green-500" />
                             <Link
-                              href={`/inventory/overall-stock?status=${status.status.toLowerCase().replace(" ", "-")}`}
+                              href="/inventory/invoice-management/list?status=paid"
                               className="text-sm font-medium hover:underline"
                             >
-                              {status.status}
+                              Paid
                             </Link>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium">{status.count}</span>
-                            <span className="text-xs text-muted-foreground">({status.percentage.toFixed(1)}%)</span>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">{invoiceMetrics.paid}</div>
+                            <div className="text-xs text-muted-foreground">({invoiceMetrics.paidPercentage.toFixed(1)}%)</div>
                           </div>
                         </div>
-                        <Progress
-                          value={status.percentage}
-                          className="h-2 bg-muted"
-                          indicatorClassName="bg-current"
-                          style={{ color: status.color }}
-                        />
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-4 w-4 text-yellow-500" />
+                            <Link
+                              href="/inventory/invoice-management/list?status=pending"
+                              className="text-sm font-medium hover:underline"
+                            >
+                              Pending
+                            </Link>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">{invoiceMetrics.pending}</div>
+                            <div className="text-xs text-muted-foreground">({invoiceMetrics.pendingPercentage.toFixed(1)}%)</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <AlertTriangle className="h-4 w-4 text-red-500" />
+                            <Link
+                              href="/inventory/invoice-management/list?status=overdue"
+                              className="text-sm font-medium hover:underline"
+                            >
+                              Overdue
+                            </Link>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-sm font-medium">{invoiceMetrics.overdue}</div>
+                            <div className="text-xs text-muted-foreground">({invoiceMetrics.overduePercentage.toFixed(1)}%)</div>
+                          </div>
+                        </div>
                       </div>
-                    ))}
+                      <div className="space-y-2">
+                        <div className="bg-muted/50 p-3 rounded-lg">
+                          <div className="text-xs text-muted-foreground">Total Value</div>
+                          <div className="text-lg font-semibold">₹{(invoiceMetrics.totalValue / 100000).toFixed(1)}L</div>
+                        </div>
+                        <div className="bg-yellow-50 dark:bg-yellow-950/20 p-2 rounded">
+                          <div className="text-xs text-yellow-700 dark:text-yellow-300">Pending Amount</div>
+                          <div className="text-sm font-medium text-yellow-800 dark:text-yellow-200">₹{(invoiceMetrics.pendingValue / 100000).toFixed(1)}L</div>
+                        </div>
+                        <div className="bg-red-50 dark:bg-red-950/20 p-2 rounded">
+                          <div className="text-xs text-red-700 dark:text-red-300">Overdue Amount</div>
+                          <div className="text-sm font-medium text-red-800 dark:text-red-200">₹{(invoiceMetrics.overdueValue / 100000).toFixed(1)}L</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" className="flex-1" asChild>
+                        <Link href="/inventory/invoice-management/create">
+                          <Plus className="h-4 w-4 mr-1" />
+                          New Invoice
+                        </Link>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex-1" asChild>
+                        <Link href="/inventory/invoice-management/list?status=overdue">
+                          <AlertTriangle className="h-4 w-4 mr-1" />
+                          Review Overdue
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>

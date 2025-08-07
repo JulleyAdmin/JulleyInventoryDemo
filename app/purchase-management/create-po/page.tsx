@@ -48,6 +48,7 @@ const approvedPRs = [
     title: "IT Equipment for New Hires",
     requester: "Alex Morgan",
     department: "Information Technology",
+    requestedDate: new Date("2024-12-15"),
     amount: 4599.97,
     items: [
       { id: 1, name: "Laptop - Dell XPS 15", quantity: 2, unitPrice: 1899.99, total: 3799.98 },
@@ -59,6 +60,7 @@ const approvedPRs = [
     title: "Office Supplies Restock",
     requester: "Taylor Swift",
     department: "Administration",
+    requestedDate: new Date("2024-12-10"),
     amount: 1250.75,
     items: [
       { id: 3, name: "Copy Paper (Case)", quantity: 10, unitPrice: 45.99, total: 459.9 },
@@ -98,9 +100,8 @@ export default function CreatePurchaseOrder() {
   const [selectedVendor, setSelectedVendor] = useState<any>(null)
   const [poDate, setPODate] = useState<Date>(new Date())
   const [deliveryDate, setDeliveryDate] = useState<Date>()
-  const [lineItems, setLineItems] = useState<LineItem[]>([
-    { id: 1, item: null, quantity: 1, rate: 0, unit: "Nos", cgst: 9, sgst: 9, igst: 0, discount: 0, discountType: "percentage", total: 0 },
-  ])
+  const [requestedDate, setRequestedDate] = useState<Date | null>(null)
+  const [lineItems, setLineItems] = useState<LineItem[]>([])
   const [handlingCharges, setHandlingCharges] = useState(0)
   const [otherCharges, setOtherCharges] = useState(0)
   const [deliveryLocation, setDeliveryLocation] = useState("")
@@ -161,7 +162,7 @@ export default function CreatePurchaseOrder() {
 
   // Add new line item
   const addLineItem = () => {
-    const newId = Math.max(...lineItems.map((item) => item.id)) + 1
+    const newId = lineItems.length > 0 ? Math.max(...lineItems.map((item) => item.id)) + 1 : 1
     setLineItems([...lineItems, { 
       id: newId, 
       item: null, 
@@ -179,14 +180,13 @@ export default function CreatePurchaseOrder() {
 
   // Remove line item
   const removeLineItem = (id: number) => {
-    if (lineItems.length > 1) {
-      setLineItems(lineItems.filter((item) => item.id !== id))
-    }
+    setLineItems(lineItems.filter((item) => item.id !== id))
   }
 
   // Handle PR selection
   const handlePRSelection = (pr: any) => {
     setSelectedPR(pr)
+    setRequestedDate(pr.requestedDate)
     setLineItems(pr.items.map((item: any, index: number) => ({
       id: index + 1,
       item: { name: item.name, price: item.unitPrice, unit: "Nos" },
@@ -287,7 +287,11 @@ export default function CreatePurchaseOrder() {
               <div className="flex gap-2">
                 <Button
                   variant={mode === "manual" ? "default" : "outline"}
-                  onClick={() => setMode("manual")}
+                  onClick={() => {
+                    setMode("manual")
+                    setSelectedPR(null)
+                    setRequestedDate(null)
+                  }}
                   size="sm"
                 >
                   Manual PO
@@ -311,6 +315,73 @@ export default function CreatePurchaseOrder() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {mode === "pr" && (
+                  <>
+                    <div className="space-y-2">
+                      <Label>Linked PR *</Label>
+                      <Popover open={openPRPopover} onOpenChange={setOpenPRPopover}>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            className="w-full justify-between"
+                            role="combobox"
+                          >
+                            {selectedPR ? selectedPR.id : "Select approved PR"}
+                            <Search className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-[400px] p-0" align="start">
+                          <Command>
+                            <CommandInput placeholder="Search PRs..." className="h-9" />
+                            <CommandList>
+                              <CommandEmpty>No approved PRs found.</CommandEmpty>
+                              <CommandGroup className="max-h-[300px] overflow-auto">
+                                {approvedPRs.map((pr) => (
+                                  <CommandItem
+                                    key={pr.id}
+                                    value={pr.id}
+                                    className="cursor-pointer"
+                                    onSelect={(currentValue) => {
+                                      const selectedPR = approvedPRs.find(p => p.id === currentValue)
+                                      if (selectedPR) {
+                                        handlePRSelection(selectedPR)
+                                        setOpenPRPopover(false)
+                                      }
+                                    }}
+                                  >
+                                    <div 
+                                      className="flex flex-col w-full"
+                                      onPointerDown={(e) => {
+                                        e.preventDefault()
+                                        setTimeout(() => {
+                                          handlePRSelection(pr)
+                                          setOpenPRPopover(false)
+                                        }, 0)
+                                      }}
+                                    >
+                                      <span className="font-medium">{pr.id}</span>
+                                      <span className="text-sm text-muted-foreground">{pr.title}</span>
+                                      <span className="text-sm text-muted-foreground">₹{pr.amount.toLocaleString()}</span>
+                                    </div>
+                                  </CommandItem>
+                                ))}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Requested Date</Label>
+                      <Input
+                        value={requestedDate ? format(requestedDate, "PPP") : ""}
+                        readOnly
+                        className="bg-muted/50"
+                        placeholder="Select a PR to see requested date"
+                      />
+                    </div>
+                  </>
+                )}
                 <div className="space-y-2">
                   <Label htmlFor="po-number">PO Number *</Label>
                   <Input
@@ -343,12 +414,25 @@ export default function CreatePurchaseOrder() {
                               <CommandItem
                                 key={vendor.id}
                                 value={vendor.name}
-                                onSelect={() => {
-                                  setSelectedVendor(vendor)
-                                  setOpenVendorPopover(false)
+                                className="cursor-pointer"
+                                onSelect={(currentValue) => {
+                                  const selectedVendor = vendors.find(v => v.name === currentValue)
+                                  if (selectedVendor) {
+                                    setSelectedVendor(selectedVendor)
+                                    setOpenVendorPopover(false)
+                                  }
                                 }}
                               >
-                                <div className="flex flex-col">
+                                <div 
+                                  className="flex flex-col w-full"
+                                  onPointerDown={(e) => {
+                                    e.preventDefault()
+                                    setTimeout(() => {
+                                      setSelectedVendor(vendor)
+                                      setOpenVendorPopover(false)
+                                    }, 0)
+                                  }}
+                                >
                                   <span className="font-medium">{vendor.name}</span>
                                   <span className="text-sm text-muted-foreground">GSTIN: {vendor.gstin}</span>
                                   <span className="text-sm text-muted-foreground">{vendor.address}</span>
@@ -411,46 +495,6 @@ export default function CreatePurchaseOrder() {
                     </PopoverContent>
                   </Popover>
                 </div>
-                {mode === "pr" && (
-                  <div className="space-y-2">
-                    <Label>Linked PR</Label>
-                    <Popover open={openPRPopover} onOpenChange={setOpenPRPopover}>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          className="w-full justify-between"
-                          role="combobox"
-                        >
-                          {selectedPR ? selectedPR.id : "Select approved PR"}
-                          <Search className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-[400px] p-0" align="start">
-                        <Command>
-                          <CommandInput placeholder="Search PRs..." className="h-9" />
-                          <CommandList>
-                            <CommandEmpty>No approved PRs found.</CommandEmpty>
-                            <CommandGroup className="max-h-[300px] overflow-auto">
-                              {approvedPRs.map((pr) => (
-                                <CommandItem
-                                  key={pr.id}
-                                  value={pr.id}
-                                  onSelect={() => handlePRSelection(pr)}
-                                >
-                                  <div className="flex flex-col">
-                                    <span className="font-medium">{pr.id}</span>
-                                    <span className="text-sm text-muted-foreground">{pr.title}</span>
-                                    <span className="text-sm text-muted-foreground">₹{pr.amount.toLocaleString()}</span>
-                                  </div>
-                                </CommandItem>
-                              ))}
-                            </CommandGroup>
-                          </CommandList>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                )}
               </div>
             </CardContent>
           </Card>
@@ -501,7 +545,14 @@ export default function CreatePurchaseOrder() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {lineItems.map((item) => (
+                    {lineItems.length === 0 ? (
+                      <TableRow>
+                        <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
+                          No items added. Click "Add Item" to start adding line items.
+                        </TableCell>
+                      </TableRow>
+                    ) : (
+                      lineItems.map((item) => (
                       <TableRow key={item.id} className="group">
                         <TableCell>
                           {mode === "pr" && selectedPR ? (
@@ -641,13 +692,13 @@ export default function CreatePurchaseOrder() {
                             size="icon"
                             onClick={() => removeLineItem(item.id)}
                             className="opacity-0 group-hover:opacity-100 transition-opacity"
-                            disabled={lineItems.length <= 1}
                           >
                             <Trash2 className="h-4 w-4 text-muted-foreground" />
                           </Button>
                         </TableCell>
                       </TableRow>
-                    ))}
+                      ))
+                    )}
                   </TableBody>
                 </Table>
               </div>

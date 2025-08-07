@@ -32,8 +32,7 @@ import {
   MoreHorizontal, 
   Plus, 
   Search, 
-  FileText, 
-
+  FileText,
   Calendar,
   Filter,
   Clock,

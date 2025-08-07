@@ -10,6 +10,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useToast } from "@/components/ui/use-toast"
 import { Plus, Download, Search, Edit, Trash2, AlertTriangle, TrendingUp, Users, Package, Check, X } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Textarea } from "@/components/ui/textarea"
 import { 
   mockDepartmentAllocations, 
   departments, 
@@ -29,6 +38,20 @@ export default function DepartmentAllocationPage() {
   const [editingRowId, setEditingRowId] = useState<string | null>(null)
   const [editFormData, setEditFormData] = useState<Partial<DepartmentAllocation>>({})
   const [allocations, setAllocations] = useState(mockDepartmentAllocations)
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
+  const [newAllocation, setNewAllocation] = useState<{
+    department: string
+    product_id: string
+    monthly_allocation: number
+    status: DepartmentAllocation["status"]
+    notes: string
+  }>({
+    department: "",
+    product_id: "",
+    monthly_allocation: 0,
+    status: "Active",
+    notes: ""
+  })
   const { toast } = useToast()
 
   // Filter allocations based on search and filters
@@ -155,6 +178,78 @@ export default function DepartmentAllocationPage() {
     handleCancelEdit()
   }
 
+  const handleAddAllocation = () => {
+    // Validate form data
+    if (!newAllocation.department || !newAllocation.product_id || !newAllocation.monthly_allocation || newAllocation.monthly_allocation <= 0) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields with valid values.",
+        variant: "destructive"
+      })
+      return
+    }
+
+    // Check for duplicates
+    if (isDuplicateAllocation(newAllocation.department, newAllocation.product_id, "2024-01")) {
+      toast({
+        title: "Duplicate Error",
+        description: "This department-item combination already exists for the current month.",
+        variant: "destructive"
+      })
+      return
+    }
+
+    // Find the selected item details
+    const selectedItem = availableItems.find(item => item.id === newAllocation.product_id)
+    const selectedDept = departments.find(dept => dept.id === newAllocation.department)
+
+    if (!selectedItem || !selectedDept) {
+      toast({
+        title: "Error",
+        description: "Invalid department or item selected.",
+        variant: "destructive"
+      })
+      return
+    }
+
+    // Create new allocation
+    const allocation: DepartmentAllocation = {
+      allocation_id: `ALLOC-${Date.now()}`,
+      department: selectedDept.name,
+      department_id: newAllocation.department,
+      product_id: newAllocation.product_id,
+      product_name: selectedItem.name,
+      product_code: selectedItem.code,
+      uom: selectedItem.uom,
+      monthly_allocation: newAllocation.monthly_allocation,
+      consumed_quantity: 0,
+      month: "2024-01",
+      status: newAllocation.status,
+      notes: newAllocation.notes || null,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    }
+
+    // Add to allocations list
+    setAllocations(prev => [...prev, allocation])
+
+    // Show success message
+    toast({
+      title: "Allocation Added",
+      description: "Department allocation has been successfully created.",
+    })
+
+    // Reset form and close dialog
+    setNewAllocation({
+      department: "",
+      product_id: "",
+      monthly_allocation: 0,
+      status: "Active",
+      notes: ""
+    })
+    setIsAddDialogOpen(false)
+  }
+
   return (
     <div className="flex-1 space-y-6 p-6">
       {/* Header */}
@@ -174,12 +269,7 @@ export default function DepartmentAllocationPage() {
             <Download className="h-4 w-4 mr-2" />
             Export Excel
           </Button>
-          <Button onClick={() => {
-            toast({
-              title: "Add New Allocation",
-              description: "Add allocation feature will be available soon.",
-            })
-          }}>
+          <Button onClick={() => setIsAddDialogOpen(true)}>
             <Plus className="h-4 w-4 mr-2" />
             Add Allocation
           </Button>
@@ -495,6 +585,101 @@ export default function DepartmentAllocationPage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Add Allocation Dialog */}
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="sm:max-w-[525px]">
+          <DialogHeader>
+            <DialogTitle>Add Department Allocation</DialogTitle>
+            <DialogDescription>
+              Set monthly inventory limits for a department-item combination
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="add-department">Department</Label>
+              <Select
+                value={newAllocation.department}
+                onValueChange={(value) => setNewAllocation(prev => ({ ...prev, department: value }))}
+              >
+                <SelectTrigger id="add-department">
+                  <SelectValue placeholder="Select department" />
+                </SelectTrigger>
+                <SelectContent>
+                  {departments.map((dept) => (
+                    <SelectItem key={dept.id} value={dept.id}>
+                      {dept.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="add-item">Item</Label>
+              <Select
+                value={newAllocation.product_id}
+                onValueChange={(value) => setNewAllocation(prev => ({ ...prev, product_id: value }))}
+              >
+                <SelectTrigger id="add-item">
+                  <SelectValue placeholder="Select item" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableItems.map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.code} - {item.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="add-allocation">Monthly Allocation</Label>
+              <Input
+                id="add-allocation"
+                type="number"
+                min="1"
+                value={newAllocation.monthly_allocation || ""}
+                onChange={(e) => setNewAllocation(prev => ({ ...prev, monthly_allocation: parseInt(e.target.value) || 0 }))}
+                placeholder="Enter quantity"
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="add-status">Status</Label>
+              <Select
+                value={newAllocation.status}
+                onValueChange={(value) => setNewAllocation(prev => ({ ...prev, status: value as DepartmentAllocation["status"] }))}
+              >
+                <SelectTrigger id="add-status">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Active">Active</SelectItem>
+                  <SelectItem value="Inactive">Inactive</SelectItem>
+                  <SelectItem value="Suspended">Suspended</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="add-notes">Notes (Optional)</Label>
+              <Textarea
+                id="add-notes"
+                value={newAllocation.notes}
+                onChange={(e) => setNewAllocation(prev => ({ ...prev, notes: e.target.value }))}
+                placeholder="Enter any additional notes..."
+                className="min-h-[80px]"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleAddAllocation}>
+              Add Allocation
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

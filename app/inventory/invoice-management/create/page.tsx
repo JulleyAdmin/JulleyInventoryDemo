@@ -556,36 +556,6 @@ export default function CreateInvoicePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="po_reference">PO Reference (Optional)</Label>
-                  <div className="flex gap-2">
-                    <Input
-                      id="po_reference"
-                      value={formData.po_reference}
-                      onChange={(e) => setFormData({ ...formData, po_reference: e.target.value })}
-                      placeholder="PO-2024-XXX"
-                    />
-                    <Button variant="outline" size="icon">
-                      <Link2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="grn_reference">GRN Reference (Optional)</Label>
-                  <div className="flex gap-2">
-                    <Input
-                      id="grn_reference"
-                      value={formData.grn_reference}
-                      onChange={(e) => setFormData({ ...formData, grn_reference: e.target.value })}
-                      placeholder="GRN-2024-XXX"
-                    />
-                    <Button variant="outline" size="icon">
-                      <Link2 className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>
